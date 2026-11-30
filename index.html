@@ -1,0 +1,3126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>2027 德瑞義 20天19夜冬日雪國之旅｜六人自助旅遊手冊</title>
+  <!-- 載入 Google Fonts 思源黑體 Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hakataBlue: '#23406B',    // 博多藍（主色、邊框、深色文字）
+            mentaikoRed: '#D9482F',   // 明太子紅（警示、假日、暴風雪、緊急）
+            lanternYellow: '#F2B441', // 燈籠黃（餐飲、提醒）
+            plumPink: '#E58FA6',      // 梅花粉（購物、退稅）
+            pineGreen: '#2F7D6B',     // 松葉綠（完成、自然、正向）
+            lightAqua: '#7FB9D6',     // 淺水藍（景點、天氣）
+            paleMint: '#EEF4F3',      // 淡水綠（整體背景底色）
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* ==========================================================================
+       歐系旅遊手帳基礎樣式與設計規範（純色、1.5px 博多藍邊框、16px 圓角）
+       ========================================================================== */
+    :root {
+      --bg-mint: #EEF4F3;
+      --hakata-blue: #23406B;
+      --mentaiko-red: #D9482F;
+      --lantern-yellow: #F2B441;
+      --plum-pink: #E58FA6;
+      --pine-green: #2F7D6B;
+      --light-aqua: #7FB9D6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-mint);
+      color: var(--hakata-blue);
+      font-family: 'Noto Sans TC', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* 手帳卡片標準樣式：純白底、1.5px 博多藍邊框、16px 圓角 */
+    .journal-card {
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--hakata-blue);
+      border-radius: 16px;
+    }
+
+    .journal-card-sm {
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--hakata-blue);
+      border-radius: 12px;
+    }
+
+    /* 導覽分類按鈕：高度 >= 64px，觸控友善 */
+    .nav-tab-btn {
+      min-height: 68px;
+      border: 1.5px solid var(--hakata-blue);
+      border-radius: 16px;
+      transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .nav-tab-btn:active {
+      transform: scale(0.97);
+    }
+    .nav-tab-btn.active {
+      background-color: var(--hakata-blue);
+      color: #FFFFFF;
+    }
+    .nav-tab-btn:not(.active) {
+      background-color: #FFFFFF;
+      color: var(--hakata-blue);
+    }
+
+    /* 登機證左右缺口視覺（純色手帳風格） */
+    .boarding-pass-divider {
+      position: relative;
+      border-top: 2px dashed var(--hakata-blue);
+    }
+    .boarding-pass-divider::before,
+    .boarding-pass-divider::after {
+      content: '';
+      position: absolute;
+      top: -11px;
+      width: 20px;
+      height: 20px;
+      background-color: var(--bg-mint);
+      border: 1.5px solid var(--hakata-blue);
+      border-radius: 50%;
+    }
+    .boarding-pass-divider::before {
+      left: -26px;
+    }
+    .boarding-pass-divider::after {
+      right: -26px;
+    }
+
+    /* 隱藏橫向捲動條但保留滑動功能 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 空白欄位醒目標記 */
+    .blank-tag {
+      display: inline-block;
+      background-color: #FFF3CD;
+      color: #856404;
+      border: 1px dashed #D9482F;
+      padding: 1px 8px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* 卡片進場彈性動畫 */
+    @keyframes cardPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.005);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-card-in {
+      animation: cardPopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* ==========================================================================
+       首頁德瑞主題 SVG 向量插畫專屬低調自然動態
+       ========================================================================== */
+    @keyframes boatBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-2.5px) rotate(0.8deg); }
+    }
+    @keyframes waterRipple {
+      0%, 100% { transform: translateX(0px); opacity: 0.7; }
+      50% { transform: translateX(6px); opacity: 1; }
+    }
+    @keyframes cableCarMove {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(26px, -14px); }
+    }
+    @keyframes cogTrainMove {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(-22px, -11px); }
+    }
+    @keyframes glacierTrainMove {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(18px); }
+    }
+    @keyframes steamRise {
+      0% { transform: translateY(0px) scale(0.9); opacity: 0.2; }
+      50% { transform: translateY(-5px) scale(1.05); opacity: 0.85; }
+      100% { transform: translateY(-10px) scale(1.15); opacity: 0; }
+    }
+
+    .svg-boat { animation: boatBob 4.2s ease-in-out infinite; transform-origin: center; }
+    .svg-ripple-1 { animation: waterRipple 3.6s ease-in-out infinite; }
+    .svg-ripple-2 { animation: waterRipple 4.4s ease-in-out infinite reverse; }
+    .svg-cablecar { animation: cableCarMove 9s ease-in-out infinite; }
+    .svg-cogtrain { animation: cogTrainMove 8s ease-in-out infinite; }
+    .svg-glaciertrain { animation: glacierTrainMove 7.5s ease-in-out infinite; }
+    .svg-steam-1 { animation: steamRise 3s ease-in-out infinite; }
+    .svg-steam-2 { animation: steamRise 3s ease-in-out 1.2s infinite; }
+
+    /* 尊重使用者系統「減少動態效果」無障礙設定 */
+    @media (prefers-reduced-motion: reduce) {
+      .svg-boat, .svg-ripple-1, .svg-ripple-2, .svg-cablecar,
+      .svg-cogtrain, .svg-glaciertrain, .svg-steam-1, .svg-steam-2,
+      .animate-card-in {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-12">
+
+  <!-- ==========================================================================
+       主容器（手機體驗優先，最大寬度 680px 置中呈現手帳質感）
+       ========================================================================== -->
+  <div id="top-anchor" class="max-w-[680px] mx-auto px-3.5 pt-4">
+
+    <!-- 頂部手帳標題列 -->
+    <header class="journal-card p-4 mb-4 bg-white">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <span class="inline-flex items-center gap-1.5 bg-pineGreen text-white text-sm font-bold px-3 py-1 rounded-full">
+          <span>🏔️</span> 2027 冬季雪國六人行
+        </span>
+        <span class="text-sm font-bold text-hakataBlue bg-paleMint px-3 py-1 rounded-full border border-hakataBlue">
+          20天19夜（住宿17晚）
+        </span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-hakataBlue mt-1">
+        德國・瑞士・義大利自助旅行
+      </h1>
+      <p class="text-base text-hakataBlue/85 mt-1 font-medium">
+        2027 年 1 月 27 日（三）至 2 月 15 日（一）｜六位成人專屬手冊
+      </p>
+    </header>
+
+    <!-- ========================================================================
+         六大分類導覽選單（隨頁面正常捲動，高度 >= 68px，內文字放大）
+         ======================================================================== -->
+    <nav aria-label="主要功能選單" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-5">
+      <button type="button" onclick="switchSection('overview')" id="tab-overview"
+        class="nav-tab-btn active flex items-center justify-center gap-2.5 px-3 py-2 font-bold text-lg shadow-sm">
+        <span class="text-2xl" aria-hidden="true">🧭</span>
+        <span>總覽</span>
+      </button>
+
+      <button type="button" onclick="switchSection('checklist')" id="tab-checklist"
+        class="nav-tab-btn flex items-center justify-center gap-2.5 px-3 py-2 font-bold text-lg shadow-sm">
+        <span class="text-2xl" aria-hidden="true">🧳</span>
+        <span>行前清單</span>
+      </button>
+
+      <button type="button" onclick="switchSection('daily')" id="tab-daily"
+        class="nav-tab-btn flex items-center justify-center gap-2.5 px-3 py-2 font-bold text-lg shadow-sm">
+        <span class="text-2xl" aria-hidden="true">📅</span>
+        <span>每日行程</span>
+      </button>
+
+      <button type="button" onclick="switchSection('diagram')" id="tab-diagram"
+        class="nav-tab-btn flex items-center justify-center gap-2.5 px-3 py-2 font-bold text-lg shadow-sm">
+        <span class="text-2xl" aria-hidden="true">🗺️</span>
+        <span>行程簡圖</span>
+      </button>
+
+      <button type="button" onclick="switchSection('blizzard')" id="tab-blizzard"
+        class="nav-tab-btn flex items-center justify-center gap-2.5 px-3 py-2 font-bold text-lg shadow-sm">
+        <span class="text-2xl" aria-hidden="true">❄️</span>
+        <span>暴風雪備案</span>
+      </button>
+
+      <button type="button" onclick="switchSection('accommodation')" id="tab-accommodation"
+        class="nav-tab-btn flex items-center justify-center gap-2.5 px-3 py-2 font-bold text-lg shadow-sm">
+        <span class="text-2xl" aria-hidden="true">🏨</span>
+        <span>住宿速查</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================================
+         區塊一：旅行總覽 (Overview)
+         ======================================================================== -->
+    <main id="section-overview" class="space-y-4">
+
+      <!-- 原創德瑞特色動態 SVG 向量插畫卡片 -->
+      <section class="journal-card overflow-hidden bg-white">
+        <div class="bg-lightAqua/25 border-b-[1.5px] border-hakataBlue px-4 py-2.5 flex items-center justify-between">
+          <span class="font-bold text-base text-hakataBlue">🎨 德瑞雪國巡禮手繪插畫</span>
+          <span class="text-xs font-bold bg-white text-hakataBlue px-2.5 py-0.5 rounded-full border border-hakataBlue">
+            國王湖・少女峰・馬特洪峰・冰河列車
+          </span>
+        </div>
+
+        <!-- 完整整合 SVG 插畫：馬特洪峰、少女峰、高空纜車、登山齒軌列車、冰河列車、國王湖/琉森湖遊船、起司鍋熱氣 -->
+        <div class="w-full bg-[#E6F3F8] relative">
+          <svg viewBox="0 0 640 310" class="w-full h-auto block" role="img" aria-label="德國國王湖、瑞士琉森湖、少女峰、馬特洪峰、冰河列車與纜車動態插畫">
+            <!-- 天空純色背景 -->
+            <rect x="0" y="0" width="640" height="215" fill="#E6F3F8" />
+            <!-- 暖陽 -->
+            <circle cx="555" cy="52" r="24" fill="#F2B441" stroke="#23406B" stroke-width="2" />
+            <!-- 簡約雲朵 -->
+            <g fill="#FFFFFF" stroke="#23406B" stroke-width="1.8">
+              <path d="M75 58 Q75 44 90 44 Q100 34 114 42 Q128 42 128 56 Q128 65 116 65 L84 65 Q75 65 75 58 Z" />
+              <path d="M350 42 Q350 32 362 32 Q370 24 382 30 Q392 30 392 41 Q392 48 382 48 L358 48 Q350 48 350 42 Z" />
+            </g>
+
+            <!-- 左側：馬特洪峰 (Matterhorn 標誌性金字塔尖峰) -->
+            <polygon points="30,210 135,42 235,210" fill="#FFFFFF" stroke="#23406B" stroke-width="2.2" stroke-linejoin="round" />
+            <polygon points="135,42 162,210 235,210" fill="#D4E6F1" stroke="#23406B" stroke-width="2" stroke-linejoin="round" />
+            <!-- 馬特洪峰雪線 -->
+            <polyline points="103,95 122,108 135,96 148,112 168,96" fill="none" stroke="#23406B" stroke-width="2" stroke-linecap="round" />
+
+            <!-- 右側：少女峰 (Jungfrau 雙峰與冰河) -->
+            <polygon points="355,210 465,65 555,210" fill="#FFFFFF" stroke="#23406B" stroke-width="2.2" stroke-linejoin="round" />
+            <polygon points="465,65 495,210 555,210" fill="#D4E6F1" stroke="#23406B" stroke-width="2" stroke-linejoin="round" />
+            <polygon points="495,210 570,92 635,210" fill="#FFFFFF" stroke="#23406B" stroke-width="2.2" stroke-linejoin="round" />
+            <polyline points="435,105 452,118 465,104 480,120 494,108" fill="none" stroke="#23406B" stroke-width="2" stroke-linecap="round" />
+
+            <!-- 高空纜車索道與動態纜車 (馬特洪峰側) -->
+            <line x1="65" y1="168" x2="175" y2="108" stroke="#23406B" stroke-width="1.8" stroke-dasharray="4 3" />
+            <g class="svg-cablecar">
+              <line x1="95" y1="152" x2="95" y2="164" stroke="#23406B" stroke-width="2" />
+              <rect x="81" y="164" width="28" height="17" rx="4" fill="#D9482F" stroke="#23406B" stroke-width="1.8" />
+              <rect x="85" y="168" width="8" height="6" rx="1" fill="#FFFFFF" />
+              <rect x="97" y="168" width="8" height="6" rx="1" fill="#FFFFFF" />
+            </g>
+
+            <!-- 少女峰登山齒軌列車斜坡與動態列車 -->
+            <line x1="430" y1="185" x2="535" y2="132" stroke="#23406B" stroke-width="3" />
+            <g class="svg-cogtrain">
+              <g transform="translate(485, 146) rotate(-26)">
+                <rect x="0" y="0" width="42" height="15" rx="4" fill="#D9482F" stroke="#23406B" stroke-width="1.8" />
+                <rect x="4" y="3" width="34" height="5" rx="1" fill="#F2B441" />
+                <rect x="6" y="4" width="6" height="4" fill="#FFFFFF" />
+                <rect x="16" y="4" width="6" height="4" fill="#FFFFFF" />
+                <rect x="26" y="4" width="6" height="4" fill="#FFFFFF" />
+              </g>
+            </g>
+
+            <!-- 中景：阿爾卑斯翠綠山坡與瑞士國旗木屋 -->
+            <path d="M0,210 Q180,155 360,205 T640,195 L640,225 L0,225 Z" fill="#2F7D6B" stroke="#23406B" stroke-width="2" />
+
+            <!-- 德國國王湖紅蔥頭教堂 (St. Bartholomä) 剪影 -->
+            <g transform="translate(310, 152)">
+              <rect x="8" y="22" width="32" height="22" fill="#FFFFFF" stroke="#23406B" stroke-width="1.8" />
+              <!-- 經典紅蔥頭圓頂 -->
+              <path d="M12,22 Q12,10 18,6 Q24,10 24,22 Z" fill="#D9482F" stroke="#23406B" stroke-width="1.6" />
+              <path d="M24,22 Q24,12 30,8 Q36,12 36,22 Z" fill="#D9482F" stroke="#23406B" stroke-width="1.6" />
+              <rect x="15" y="29" width="5" height="8" rx="2" fill="#23406B" />
+              <rect x="28" y="29" width="5" height="8" rx="2" fill="#23406B" />
+            </g>
+
+            <!-- 冰河列車高架橋 (Landwasser Viaduct) 與動態紅白冰河列車 -->
+            <g transform="translate(175, 178)">
+              <!-- 橋墩拱門 -->
+              <rect x="0" y="14" width="120" height="22" fill="#E5E7EB" stroke="#23406B" stroke-width="1.8" />
+              <path d="M12,36 L12,22 A10,10 0 0,1 32,22 L32,36 Z" fill="#2F7D6B" stroke="#23406B" stroke-width="1.5" />
+              <path d="M50,36 L50,22 A10,10 0 0,1 70,22 L70,36 Z" fill="#2F7D6B" stroke="#23406B" stroke-width="1.5" />
+              <path d="M88,36 L88,22 A10,10 0 0,1 108,22 L108,36 Z" fill="#2F7D6B" stroke="#23406B" stroke-width="1.5" />
+              <!-- 冰河列車車廂 -->
+              <g class="svg-glaciertrain">
+                <rect x="6" y="0" width="44" height="13" rx="3" fill="#D9482F" stroke="#23406B" stroke-width="1.6" />
+                <rect x="8" y="2" width="40" height="5" fill="#FFFFFF" />
+                <rect x="54" y="0" width="44" height="13" rx="3" fill="#D9482F" stroke="#23406B" stroke-width="1.6" />
+                <rect x="56" y="2" width="40" height="5" fill="#FFFFFF" />
+              </g>
+            </g>
+
+            <!-- 瑞士小木屋與起司鍋/熱可可蒸氣 -->
+            <g transform="translate(540, 172)">
+              <polygon points="0,16 24,0 48,16" fill="#D9482F" stroke="#23406B" stroke-width="1.8" />
+              <rect x="5" y="16" width="38" height="22" fill="#F2B441" stroke="#23406B" stroke-width="1.8" />
+              <!-- 瑞士十字標誌 -->
+              <rect x="21" y="5" width="6" height="6" fill="#FFFFFF" />
+              <!-- 熱食蒸氣飄動 -->
+              <path class="svg-steam-1" d="M36,-2 Q33,-8 37,-13" fill="none" stroke="#23406B" stroke-width="1.8" stroke-linecap="round" />
+              <path class="svg-steam-2" d="M43,0 Q46,-6 42,-12" fill="none" stroke="#23406B" stroke-width="1.8" stroke-linecap="round" />
+            </g>
+
+            <!-- 前景：國王湖與琉森湖湛藍湖面 -->
+            <rect x="0" y="214" width="640" height="96" fill="#7FB9D6" />
+            <line x1="0" y1="214" x2="640" y2="214" stroke="#23406B" stroke-width="2" />
+
+            <!-- 湖面動態水波紋 -->
+            <g stroke="#FFFFFF" stroke-width="2" stroke-linecap="round">
+              <line class="svg-ripple-1" x1="45" y1="238" x2="115" y2="238" />
+              <line class="svg-ripple-2" x1="260" y1="246" x2="345" y2="246" />
+              <line class="svg-ripple-1" x1="470" y1="236" x2="565" y2="236" />
+              <line class="svg-ripple-2" x1="140" y1="282" x2="230" y2="282" />
+              <line class="svg-ripple-1" x1="390" y1="286" x2="480" y2="286" />
+            </g>
+
+            <!-- 國王湖電動木船 / 琉森湖蒸汽遊船 (輕晃動態) -->
+            <g class="svg-boat" transform="translate(155, 232)">
+              <polygon points="0,22 105,22 92,38 12,38" fill="#FFFFFF" stroke="#23406B" stroke-width="2" stroke-linejoin="round" />
+              <rect x="18" y="8" width="66" height="14" rx="3" fill="#F2B441" stroke="#23406B" stroke-width="1.8" />
+              <rect x="24" y="11" width="10" height="6" fill="#FFFFFF" stroke="#23406B" stroke-width="1.2" />
+              <rect x="39" y="11" width="10" height="6" fill="#FFFFFF" stroke="#23406B" stroke-width="1.2" />
+              <rect x="54" y="11" width="10" height="6" fill="#FFFFFF" stroke="#23406B" stroke-width="1.2" />
+              <rect x="69" y="11" width="10" height="6" fill="#FFFFFF" stroke="#23406B" stroke-width="1.2" />
+              <!-- 煙囪與白煙 -->
+              <rect x="46" y="0" width="8" height="8" fill="#D9482F" stroke="#23406B" stroke-width="1.6" />
+              <circle class="svg-steam-1" cx="50" cy="-6" r="3.5" fill="#FFFFFF" />
+            </g>
+
+            <!-- 底部手帳標語條 -->
+            <rect x="16" y="274" width="608" height="26" rx="13" fill="#23406B" />
+            <text x="320" y="292" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700" letter-spacing="1">
+              GERMANY ・ SWITZERLAND ・ ITALY ｜ 2027.01.27 – 02.15
+            </text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 出發倒數計時 / 旅程中即時動態提醒卡片 -->
+      <section id="countdown-card" class="journal-card p-4 bg-white">
+        <!-- 由 JavaScript 動態渲染倒數或當日行程提醒 -->
+      </section>
+
+      <!-- 團隊與路線概覽卡片 -->
+      <section class="journal-card p-4 bg-white">
+        <h2 class="text-xl font-black text-hakataBlue flex items-center gap-2 mb-3">
+          <span>🗺️</span> 20天三國經典環線總覽
+        </h2>
+        <div class="grid grid-cols-2 gap-2.5 text-base">
+          <div class="bg-paleMint p-3 rounded-xl border border-hakataBlue">
+            <div class="text-sm text-hakataBlue/75 font-bold">同行成員</div>
+            <div class="text-lg font-black text-hakataBlue">6 位成人（自助）</div>
+          </div>
+          <div class="bg-paleMint p-3 rounded-xl border border-hakataBlue">
+            <div class="text-sm text-hakataBlue/75 font-bold">總天數與住宿</div>
+            <div class="text-lg font-black text-hakataBlue">20天19夜（飯店17晚）</div>
+          </div>
+          <div class="bg-paleMint p-3 rounded-xl border border-hakataBlue col-span-2">
+            <div class="text-sm text-hakataBlue/75 font-bold">環狀路線順序（不走回頭路）</div>
+            <div class="text-base font-bold text-hakataBlue mt-0.5 leading-relaxed">
+              🇹🇼 台北 → 🇩🇪 慕尼黑・國王湖・新天鵝堡 → 🇨🇭 琉森・少女峰・策馬特（馬特洪峰）・冰河列車・聖莫里茲 → 🇮🇹 米蘭 → 🇹🇼 台北
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 去程與回程航班資訊（登機證風格卡片，含時差換算） -->
+      <section class="space-y-3.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-xl font-black text-hakataBlue flex items-center gap-2">
+            <span>✈️</span> 航班資訊（登機證）
+          </h2>
+          <span class="text-xs font-bold text-mentaikoRed bg-white px-2.5 py-1 rounded-full border border-hakataBlue">
+            含冬季時差換算
+          </span>
+        </div>
+
+        <!-- 去程登機證 -->
+        <article class="journal-card overflow-hidden bg-white">
+          <div class="bg-hakataBlue text-white px-4 py-2.5 flex items-center justify-between">
+            <span class="font-bold text-base">🛫 去程航班 OUTBOUND</span>
+            <span class="text-sm bg-lanternYellow text-hakataBlue font-black px-2.5 py-0.5 rounded-full">
+              2027/01/27 (三) – 01/28 (四)
+            </span>
+          </div>
+          <div class="p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <div class="text-xs font-bold text-hakataBlue/70">航空公司 / 航班編號</div>
+                <div class="text-lg font-black text-hakataBlue">
+                  長榮航空 BR71 <span class="blank-tag">【空白：待確認最終班號】</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-xs font-bold text-hakataBlue/70">總飛行時數</div>
+                <div class="text-base font-black text-pineGreen">約 13 小時 50 分（直飛）</div>
+              </div>
+            </div>
+
+            <!-- 起降機場對照 -->
+            <div class="grid grid-cols-11 items-center gap-1 bg-paleMint p-3 rounded-xl border border-hakataBlue text-center">
+              <div class="col-span-4">
+                <div class="text-2xl font-black text-hakataBlue">TPE</div>
+                <div class="text-sm font-bold">台北桃園</div>
+                <div class="text-xs text-hakataBlue/80 mt-0.5">航廈：<span class="blank-tag">【空白】</span></div>
+                <div class="text-base font-black text-mentaikoRed mt-1">01/27 23:40</div>
+                <div class="text-[11px] text-hakataBlue/70">台灣時間 UTC+8</div>
+              </div>
+              <div class="col-span-3 flex flex-col items-center justify-center">
+                <span class="text-xs font-bold text-hakataBlue/75 mb-1">時差 -7 小時</span>
+                <div class="w-full flex items-center justify-center gap-1">
+                  <span class="h-[2px] flex-1 bg-hakataBlue"></span>
+                  <span class="text-lg">✈️</span>
+                  <span class="h-[2px] flex-1 bg-hakataBlue"></span>
+                </div>
+                <span class="text-[11px] font-bold text-pineGreen mt-1">跨夜機上第1晚</span>
+              </div>
+              <div class="col-span-4">
+                <div class="text-2xl font-black text-hakataBlue">MUC</div>
+                <div class="text-sm font-bold">德國慕尼黑</div>
+                <div class="text-xs text-hakataBlue/80 mt-0.5">航廈：<span class="blank-tag">【空白】</span></div>
+                <div class="text-base font-black text-pineGreen mt-1">01/28 06:30</div>
+                <div class="text-[11px] text-hakataBlue/70">德國冬令時 UTC+1</div>
+              </div>
+            </div>
+
+            <div class="boarding-pass-divider my-3.5"></div>
+
+            <div class="grid grid-cols-3 gap-2 text-sm">
+              <div>
+                <span class="text-hakataBlue/70 block text-xs">訂位代號 (PNR)</span>
+                <span class="blank-tag">【空白】</span>
+              </div>
+              <div>
+                <span class="text-hakataBlue/70 block text-xs">託運行李額度</span>
+                <span class="font-bold">23kg × 2件 <span class="text-xs text-hakataBlue/70">(示範)</span></span>
+              </div>
+              <div>
+                <span class="text-hakataBlue/70 block text-xs">同行人數</span>
+                <span class="font-bold">6 位成人</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 回程登機證 -->
+        <article class="journal-card overflow-hidden bg-white">
+          <div class="bg-pineGreen text-white px-4 py-2.5 flex items-center justify-between">
+            <span class="font-bold text-base">🛬 回程航班 INBOUND</span>
+            <span class="text-sm bg-white text-hakataBlue font-black px-2.5 py-0.5 rounded-full">
+              2027/02/14 (日) – 02/15 (一)
+            </span>
+          </div>
+          <div class="p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <div class="text-xs font-bold text-hakataBlue/70">航空公司 / 航班編號</div>
+                <div class="text-lg font-black text-hakataBlue">
+                  長榮航空 BR96 <span class="blank-tag">【空白：待確認最終班號】</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-xs font-bold text-hakataBlue/70">總飛行時數</div>
+                <div class="text-base font-black text-pineGreen">約 12 小時 45 分（直飛）</div>
+              </div>
+            </div>
+
+            <!-- 起降機場對照 -->
+            <div class="grid grid-cols-11 items-center gap-1 bg-paleMint p-3 rounded-xl border border-hakataBlue text-center">
+              <div class="col-span-4">
+                <div class="text-2xl font-black text-hakataBlue">MXP</div>
+                <div class="text-sm font-bold">義大利米蘭</div>
+                <div class="text-xs text-hakataBlue/80 mt-0.5">航廈：<span class="blank-tag">【空白】</span></div>
+                <div class="text-base font-black text-mentaikoRed mt-1">02/14 11:15</div>
+                <div class="text-[11px] text-hakataBlue/70">義大利冬令時 UTC+1</div>
+              </div>
+              <div class="col-span-3 flex flex-col items-center justify-center">
+                <span class="text-xs font-bold text-hakataBlue/75 mb-1">時差 +7 小時</span>
+                <div class="w-full flex items-center justify-center gap-1">
+                  <span class="h-[2px] flex-1 bg-hakataBlue"></span>
+                  <span class="text-lg">✈️</span>
+                  <span class="h-[2px] flex-1 bg-hakataBlue"></span>
+                </div>
+                <span class="text-[11px] font-bold text-pineGreen mt-1">跨夜機上第2晚</span>
+              </div>
+              <div class="col-span-4">
+                <div class="text-2xl font-black text-hakataBlue">TPE</div>
+                <div class="text-sm font-bold">台北桃園</div>
+                <div class="text-xs text-hakataBlue/80 mt-0.5">航廈：<span class="blank-tag">【空白】</span></div>
+                <div class="text-base font-black text-pineGreen mt-1">02/15 07:00</div>
+                <div class="text-[11px] text-hakataBlue/70">台灣時間 UTC+8</div>
+              </div>
+            </div>
+
+            <div class="boarding-pass-divider my-3.5"></div>
+
+            <div class="grid grid-cols-3 gap-2 text-sm">
+              <div>
+                <span class="text-hakataBlue/70 block text-xs">訂位代號 (PNR)</span>
+                <span class="blank-tag">【空白】</span>
+              </div>
+              <div>
+                <span class="text-hakataBlue/70 block text-xs">歐盟退稅提醒</span>
+                <span class="font-bold text-mentaikoRed">提前3.5hr到機場</span>
+              </div>
+              <div>
+                <span class="text-hakataBlue/70 block text-xs">同行人數</span>
+                <span class="font-bold">6 位成人</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 返回主選單快捷按鈕 -->
+      <div class="pt-2">
+        <button type="button" onclick="scrollToTopMenu()"
+          class="w-full min-h-[58px] bg-hakataBlue text-white font-black text-lg rounded-2xl border-[1.5px] border-hakataBlue flex items-center justify-center gap-2 shadow-sm active:scale-[0.98]">
+          <span>⬆️</span> 返回主選單
+        </button>
+      </div>
+    </main>
+
+    <!-- ========================================================================
+         區塊二：行前清單 (Checklist)
+         ======================================================================== -->
+    <main id="section-checklist" class="hidden space-y-4">
+
+      <!-- 整體準備進度儀表板 -->
+      <section class="journal-card p-4 bg-white">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-xl font-black text-hakataBlue flex items-center gap-2">
+            <span>📊</span> 出發前準備進度
+          </h2>
+          <span id="checklist-stats-badge" class="text-base font-black bg-pineGreen text-white px-3 py-1 rounded-full">
+            0 / 32 完成 (0%)
+          </span>
+        </div>
+        <!-- 純色進度條 -->
+        <div class="w-full h-5 bg-paleMint rounded-full border-[1.5px] border-hakataBlue overflow-hidden p-0.5">
+          <div id="checklist-progress-bar" class="h-full bg-pineGreen rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+        <p class="text-sm text-hakataBlue/80 mt-2">
+          💡 提示：勾選狀態與新增項目會自動儲存在您的手機瀏覽器中。
+        </p>
+      </section>
+
+      <!-- 新增自訂清單項目表單 -->
+      <section class="journal-card p-4 bg-white">
+        <h3 class="text-lg font-black text-hakataBlue mb-2.5">➕ 新增自訂準備項目</h3>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <select id="new-item-category" class="border-[1.5px] border-hakataBlue rounded-xl px-3 py-2.5 bg-paleMint font-bold text-base text-hakataBlue">
+            <option value="todo">📋 行前待辦</option>
+            <option value="packing">🧳 行李準備</option>
+          </select>
+          <input type="text" id="new-item-text" placeholder="輸入要準備的事項或物品..."
+            class="flex-1 border-[1.5px] border-hakataBlue rounded-xl px-3.5 py-2.5 text-base focus:outline-none focus:bg-paleMint/40" />
+          <button type="button" onclick="addChecklistItem()"
+            class="bg-hakataBlue text-white font-bold text-base px-5 py-2.5 rounded-xl border-[1.5px] border-hakataBlue active:scale-95">
+            新增
+          </button>
+        </div>
+      </section>
+
+      <!-- 類型一：行前待辦（10項） -->
+      <section class="journal-card p-4 bg-white">
+        <div class="flex items-center justify-between border-b-[1.5px] border-hakataBlue pb-2.5 mb-3">
+          <h3 class="text-xl font-black text-hakataBlue flex items-center gap-2">
+            <span>📋</span> 行前待辦事項（10大重點）
+          </h3>
+          <span id="todo-count-label" class="text-sm font-bold text-pineGreen">0/10</span>
+        </div>
+        <ul id="todo-list-container" class="space-y-2.5"></ul>
+      </section>
+
+      <!-- 類型二：行李準備（22項，涵蓋食衣住行與雪地裝備） -->
+      <section class="journal-card p-4 bg-white">
+        <div class="flex items-center justify-between border-b-[1.5px] border-hakataBlue pb-2.5 mb-3">
+          <h3 class="text-xl font-black text-hakataBlue flex items-center gap-2">
+            <span>🧳</span> 行李準備清單（食衣住行全裝備）
+          </h3>
+          <span id="packing-count-label" class="text-sm font-bold text-pineGreen">0/22</span>
+        </div>
+        <ul id="packing-list-container" class="space-y-2.5"></ul>
+      </section>
+
+      <!-- 返回主選單快捷按鈕 -->
+      <div class="pt-2">
+        <button type="button" onclick="scrollToTopMenu()"
+          class="w-full min-h-[58px] bg-hakataBlue text-white font-black text-lg rounded-2xl border-[1.5px] border-hakataBlue flex items-center justify-center gap-2 shadow-sm active:scale-[0.98]">
+          <span>⬆️</span> 返回主選單
+        </button>
+      </div>
+    </main>
+
+    <!-- ========================================================================
+         區塊三：每日行程 (Daily Itinerary)
+         ======================================================================== -->
+    <main id="section-daily" class="hidden space-y-4">
+
+      <!-- 1. 20天獨立日期橫向選擇列（含農曆日與國定假日變色） -->
+      <section class="journal-card p-3 bg-white">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-base font-black text-hakataBlue">📅 選擇旅行日期（左右滑動）</span>
+          <span class="text-xs font-bold text-mentaikoRed">紅框標示：週末／農曆春節連假</span>
+        </div>
+        <div id="day-selector-strip" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- 由 JS 動態生成 Day 1 ~ Day 20 按鈕 -->
+        </div>
+      </section>
+
+      <!-- 2. 隨捲動保持可見的每日資訊摘要區 (Sticky Header) -->
+      <section id="sticky-daily-summary" class="sticky top-2 z-30 journal-card p-3.5 bg-white shadow-md">
+        <!-- 由 JS 動態渲染當天標題、天氣穿搭、當晚住宿與地圖 -->
+      </section>
+
+      <!-- 晴天行程 / 雨天替代方案切換列 -->
+      <section class="journal-card p-2.5 bg-white flex items-center justify-between gap-2">
+        <span class="text-sm font-black text-hakataBlue pl-1">🌤️ 行程模式：</span>
+        <div class="grid grid-cols-2 gap-2 flex-1">
+          <button type="button" id="btn-mode-sunny" onclick="setWeatherMode('sunny')"
+            class="py-2.5 px-3 rounded-xl font-black text-base border-[1.5px] border-hakataBlue bg-lanternYellow text-hakataBlue transition">
+            ☀️ 晴天原定行程
+          </button>
+          <button type="button" id="btn-mode-rainy" onclick="setWeatherMode('rainy')"
+            class="py-2.5 px-3 rounded-xl font-black text-base border-[1.5px] border-hakataBlue bg-white text-hakataBlue transition">
+            🌧️ 雨雪替代備案
+          </button>
+        </div>
+      </section>
+
+      <!-- 3 & 4. 行程時間軸與相鄰景點交通指引膠囊 -->
+      <section id="daily-timeline-container" class="space-y-3">
+        <!-- 由 JS 動態渲染當天時間軸卡片與交通指引 -->
+      </section>
+
+      <!-- 5. 內建每日多幣別花費紀錄（支援 EUR, CHF, USD, TWD 換算與六人均分） -->
+      <section class="journal-card p-4 bg-white">
+        <div class="flex items-center justify-between border-b-[1.5px] border-hakataBlue pb-2.5 mb-3">
+          <h3 class="text-xl font-black text-hakataBlue flex items-center gap-2">
+            <span>💰</span> <span id="expense-day-title">Day 1</span> 每日花費記帳
+          </h3>
+          <button type="button" onclick="toggleRateSettings()"
+            class="text-sm font-bold bg-paleMint text-hakataBlue px-3 py-1.5 rounded-xl border border-hakataBlue">
+            ⚙️ 匯率設定
+          </button>
+        </div>
+
+        <!-- 可折疊的自訂匯率設定區 -->
+        <div id="rate-settings-box" class="hidden bg-paleMint p-3 rounded-xl border border-hakataBlue mb-3 space-y-2">
+          <div class="text-sm font-black text-hakataBlue">自訂換算新台幣（TWD）匯率：</div>
+          <div class="grid grid-cols-3 gap-2 text-sm">
+            <div>
+              <label class="block font-bold mb-0.5">🇪🇺 歐元 EUR</label>
+              <input type="number" step="0.1" id="rate-EUR" onchange="updateExchangeRates()"
+                class="w-full border border-hakataBlue rounded-lg px-2 py-1.5 bg-white font-bold" />
+            </div>
+            <div>
+              <label class="block font-bold mb-0.5">🇨🇭 瑞郎 CHF</label>
+              <input type="number" step="0.1" id="rate-CHF" onchange="updateExchangeRates()"
+                class="w-full border border-hakataBlue rounded-lg px-2 py-1.5 bg-white font-bold" />
+            </div>
+            <div>
+              <label class="block font-bold mb-0.5">🇺🇸 美金 USD</label>
+              <input type="number" step="0.1" id="rate-USD" onchange="updateExchangeRates()"
+                class="w-full border border-hakataBlue rounded-lg px-2 py-1.5 bg-white font-bold" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 新增花費輸入列 -->
+        <div class="grid grid-cols-12 gap-2 mb-3">
+          <input type="text" id="exp-item-name" placeholder="項目（如：六人晚餐/火車票）"
+            class="col-span-12 sm:col-span-5 border-[1.5px] border-hakataBlue rounded-xl px-3 py-2.5 text-base" />
+          <select id="exp-currency"
+            class="col-span-4 sm:col-span-2 border-[1.5px] border-hakataBlue rounded-xl px-2 py-2.5 bg-paleMint font-bold text-base">
+            <option value="EUR">EUR €</option>
+            <option value="CHF">CHF</option>
+            <option value="TWD">TWD $</option>
+            <option value="USD">USD $</option>
+          </select>
+          <input type="number" step="0.01" id="exp-amount" placeholder="金額"
+            class="col-span-5 sm:col-span-3 border-[1.5px] border-hakataBlue rounded-xl px-3 py-2.5 text-base" />
+          <button type="button" onclick="addDailyExpense()"
+            class="col-span-3 sm:col-span-2 bg-pineGreen text-white font-black text-base rounded-xl border-[1.5px] border-hakataBlue py-2.5">
+            加入
+          </button>
+        </div>
+
+        <!-- 當日花費明細列表 -->
+        <ul id="daily-expense-list" class="space-y-2 mb-3"></ul>
+
+        <!-- 當日小計與六人均分 -->
+        <div class="bg-lanternYellow/30 border-[1.5px] border-hakataBlue rounded-xl p-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-hakataBlue/80">當日總支出（折合台幣）</div>
+            <div id="daily-expense-total-twd" class="text-xl font-black text-hakataBlue">NT$ 0</div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs font-bold text-hakataBlue/80">平均每人分攤（÷ 6人）</div>
+            <div id="daily-expense-per-person" class="text-lg font-black text-mentaikoRed">NT$ 0 / 人</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 返回主選單快捷按鈕 -->
+      <div class="pt-2">
+        <button type="button" onclick="scrollToTopMenu()"
+          class="w-full min-h-[58px] bg-hakataBlue text-white font-black text-lg rounded-2xl border-[1.5px] border-hakataBlue flex items-center justify-center gap-2 shadow-sm active:scale-[0.98]">
+          <span>⬆️</span> 返回主選單
+        </button>
+      </div>
+    </main>
+
+    <!-- ========================================================================
+         區塊四：行程簡圖 (Route & Logistics Diagram)
+         ======================================================================== -->
+    <main id="section-diagram" class="hidden space-y-4">
+
+      <!-- 區域末班車／末班纜車最終時間提醒卡片 -->
+      <section class="journal-card p-4 bg-white">
+        <h2 class="text-xl font-black text-mentaikoRed flex items-center gap-2 mb-2.5">
+          <span>⏰</span> 各區域末班交通工具最終時間提醒
+        </h2>
+        <p class="text-sm text-hakataBlue/85 mb-3">
+          冬季山區天黑早（約 17:00 日落），山區纜車與遊船末班時間較早，請務必留意以下安全底線（實際時刻依當日官網公告為準）：
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+          <div class="bg-paleMint p-3 rounded-xl border border-hakataBlue">
+            <div class="font-black text-hakataBlue text-base">🇩🇪 德國國王湖 / 耶拿峰</div>
+            <ul class="mt-1 space-y-1 text-hakataBlue/90">
+              <li>• 國王湖冬季遊船末班（紅蔥頭教堂回程）：約 <strong>15:45 – 16:15</strong></li>
+              <li>• 貝希特斯加登回慕尼黑火車 BRB 末班：約 <strong>21:30</strong></li>
+            </ul>
+          </div>
+          <div class="bg-paleMint p-3 rounded-xl border border-hakataBlue">
+            <div class="font-black text-hakataBlue text-base">🇨🇭 少女峰區（格林德瓦）</div>
+            <ul class="mt-1 space-y-1 text-hakataBlue/90">
+              <li>• 少女峰鞍部下山末班火車/艾格快線：約 <strong>16:43 – 17:13</strong></li>
+              <li>• First 菲斯特高空纜車末班下山：約 <strong>16:30</strong></li>
+            </ul>
+          </div>
+          <div class="bg-paleMint p-3 rounded-xl border border-hakataBlue">
+            <div class="font-black text-hakataBlue text-base">🇨🇭 策馬特（馬特洪峰）</div>
+            <ul class="mt-1 space-y-1 text-hakataBlue/90">
+              <li>• 高納葛拉特 (Gornergrat) 齒軌末班：約 <strong>17:55</strong></li>
+              <li>• 冰川天堂 (Matterhorn Glacier Paradise) 末班：約 <strong>16:15</strong></li>
+            </ul>
+          </div>
+          <div class="bg-paleMint p-3 rounded-xl border border-hakataBlue">
+            <div class="font-black text-hakataBlue text-base">🇨🇭 聖莫里茲 / 伯連納列車</div>
+            <ul class="mt-1 space-y-1 text-hakataBlue/90">
+              <li>• 伯連納景觀列車往蒂拉諾 (Tirano)：每日固定班次需提前訂位</li>
+              <li>• 蒂拉諾轉乘義大利國鐵 Trenord 往米蘭：約每小時 1 班至 <strong>20:08</strong></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 圖例說明：上午 vs 下午箭頭顏色與位置 -->
+      <section class="journal-card p-3.5 bg-white flex flex-wrap items-center justify-between gap-2 text-sm">
+        <span class="font-black text-hakataBlue">🗺️ 簡易移動路線圖例：</span>
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1 font-bold text-pineGreen">
+            <span class="bg-pineGreen text-white px-2 py-0.5 rounded-md">▲ 上午段</span> 順向出發
+          </span>
+          <span class="inline-flex items-center gap-1 font-bold text-mentaikoRed">
+            <span class="bg-mentaikoRed text-white px-2 py-0.5 rounded-md">▼ 下午段</span> 續行／返程
+          </span>
+        </div>
+      </section>
+
+      <!-- 20天每日簡易移動圖、總公里數、時數與海拔高度彙整 -->
+      <section id="diagram-list-container" class="space-y-3.5">
+        <!-- 由 JS 動態渲染 20 天視覺化簡圖卡片 -->
+      </section>
+
+      <!-- 返回主選單快捷按鈕 -->
+      <div class="pt-2">
+        <button type="button" onclick="scrollToTopMenu()"
+          class="w-full min-h-[58px] bg-hakataBlue text-white font-black text-lg rounded-2xl border-[1.5px] border-hakataBlue flex items-center justify-center gap-2 shadow-sm active:scale-[0.98]">
+          <span>⬆️</span> 返回主選單
+        </button>
+      </div>
+    </main>
+
+    <!-- ========================================================================
+         區塊五：暴風雪備案 (Blizzard & Livecam Contingency)
+         ======================================================================== -->
+    <main id="section-blizzard" class="hidden space-y-4">
+
+      <!-- 1. 山區即時攝影機 (Livecam) 與鐵路/纜車運行狀態查詢中心 -->
+      <section class="journal-card p-4 bg-white">
+        <h2 class="text-xl font-black text-hakataBlue flex items-center gap-2 mb-2">
+          <span>📹</span> 登山前必看：即時攝影與運行時刻查詢
+        </h2>
+        <p class="text-sm text-hakataBlue/85 mb-3">
+          出發上山前請先點擊下方官方即時攝影機（Livecam），確認山頂是否為白牆或暴風雪，再決定購票或啟動室內備案：
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <a href="https://www.jungfrau.ch/en-gb/live/webcams/" target="_blank" rel="noopener noreferrer"
+            class="journal-card-sm p-3 bg-lightAqua/20 hover:bg-lightAqua/35 flex items-center justify-between">
+            <div>
+              <div class="font-black text-hakataBlue">🇨🇭 少女峰 & First 即時攝影</div>
+              <div class="text-xs text-hakataBlue/80">Jungfrau.ch 官方 Livecam & 纜車狀態</div>
+            </div>
+            <span class="text-xl">↗️</span>
+          </a>
+
+          <a href="https://www.matterhornparadise.ch/en/information/webcams" target="_blank" rel="noopener noreferrer"
+            class="journal-card-sm p-3 bg-lightAqua/20 hover:bg-lightAqua/35 flex items-center justify-between">
+            <div>
+              <div class="font-black text-hakataBlue">🇨🇭 策馬特馬特洪峰即時攝影</div>
+              <div class="text-xs text-hakataBlue/80">Matterhorn Paradise 纜車與能見度</div>
+            </div>
+            <span class="text-xl">↗️</span>
+          </a>
+
+          <a href="https://www.gornergrat.ch/en/pages/webcams" target="_blank" rel="noopener noreferrer"
+            class="journal-card-sm p-3 bg-lightAqua/20 hover:bg-lightAqua/35 flex items-center justify-between">
+            <div>
+              <div class="font-black text-hakataBlue">🇨🇭 高納葛拉特觀景台攝影</div>
+              <div class="text-xs text-hakataBlue/80">Gornergrat 齒軌列車運行時刻</div>
+            </div>
+            <span class="text-xl">↗️</span>
+          </a>
+
+          <a href="https://www.jennerbahn.de/en/service/webcams/" target="_blank" rel="noopener noreferrer"
+            class="journal-card-sm p-3 bg-lightAqua/20 hover:bg-lightAqua/35 flex items-center justify-between">
+            <div>
+              <div class="font-black text-hakataBlue">🇩🇪 德國國王湖 / 耶拿峰攝影</div>
+              <div class="text-xs text-hakataBlue/80">Jennerbahn & 國王湖遊船冬季時刻</div>
+            </div>
+            <span class="text-xl">↗️</span>
+          </a>
+
+          <a href="https://www.sbb.ch/en" target="_blank" rel="noopener noreferrer"
+            class="journal-card-sm p-3 bg-lanternYellow/30 hover:bg-lanternYellow/50 flex items-center justify-between">
+            <div>
+              <div class="font-black text-hakataBlue">🚆 瑞士國鐵 SBB 即時班表</div>
+              <div class="text-xs text-hakataBlue/80">查詢全瑞士火車、巴士、渡輪誤點/停駛</div>
+            </div>
+            <span class="text-xl">↗️</span>
+          </a>
+
+          <a href="https://www.bahn.de/service/fahrplaene" target="_blank" rel="noopener noreferrer"
+            class="journal-card-sm p-3 bg-lanternYellow/30 hover:bg-lanternYellow/50 flex items-center justify-between">
+            <div>
+              <div class="font-black text-hakataBlue">🚆 德國國鐵 DB 即時查詢</div>
+              <div class="text-xs text-hakataBlue/80">慕尼黑往返富森/貝希特斯加登班次</div>
+            </div>
+            <span class="text-xl">↗️</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. 各區域暴風雪／雨天室內替代方案（含地址、最近車站、時間、費用與地圖） -->
+      <section class="space-y-3">
+        <h2 class="text-xl font-black text-hakataBlue px-1 flex items-center gap-2">
+          <span>🏛️</span> 分區暴風雪／雨天替代景點總表
+        </h2>
+        <div id="blizzard-plans-container" class="space-y-3.5">
+          <!-- 由 JS 動態渲染分區備案卡片 -->
+        </div>
+      </section>
+
+      <!-- 返回主選單快捷按鈕 -->
+      <div class="pt-2">
+        <button type="button" onclick="scrollToTopMenu()"
+          class="w-full min-h-[58px] bg-hakataBlue text-white font-black text-lg rounded-2xl border-[1.5px] border-hakataBlue flex items-center justify-center gap-2 shadow-sm active:scale-[0.98]">
+          <span>⬆️</span> 返回主選單
+        </button>
+      </div>
+    </main>
+
+    <!-- ========================================================================
+         區塊六：住宿速查 (Accommodation, Tax Refund & Emergency)
+         ======================================================================== -->
+    <main id="section-accommodation" class="hidden space-y-4">
+
+      <!-- 1. 20天（17晚飯店）住宿速查列表 -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-xl font-black text-hakataBlue flex items-center gap-2">
+            <span>🏨</span> 全程住宿速查（17晚飯店＋2晚機上）
+          </h2>
+        </div>
+        <div id="accommodation-list-container" class="space-y-3">
+          <!-- 由 JS 動態渲染住宿卡片 -->
+        </div>
+      </section>
+
+      <!-- 2. 德瑞義三國購物伴手禮與退稅提醒（特別區分歐盟與非歐盟瑞士） -->
+      <section class="journal-card p-4 bg-white">
+        <h2 class="text-xl font-black text-hakataBlue flex items-center gap-2 mb-3">
+          <span>🛍️</span> 德・瑞・義 伴手禮推薦與退稅全攻略
+        </h2>
+
+        <!-- 重要退稅跨國警語 -->
+        <div class="bg-mentaikoRed/10 border-[1.5px] border-mentaikoRed rounded-xl p-3 mb-3 text-sm">
+          <div class="font-black text-mentaikoRed text-base mb-1">⚠️ 關鍵退稅提醒：瑞士不屬於歐盟！</div>
+          <ul class="space-y-1 text-hakataBlue font-medium">
+            <li>1. <strong>德國購買商品</strong>：離開德國前往瑞士前，務必在最後一站邊境（如巴塞爾 Basel SBB 車站海關或康斯坦茨海關）先蓋德國海關章！</li>
+            <li>2. <strong>瑞士購買商品</strong>：瑞士非歐盟，離開瑞士進入義大利前（如 Chiasso 或 Tirano 邊境海關），必須蓋瑞士海關章，<strong>無法到米蘭機場才蓋瑞士退稅單</strong>！</li>
+            <li>3. <strong>義大利購買商品</strong>：於最後離境機場（米蘭 MXP 機場）辦理海關蓋章與退稅。</li>
+          </ul>
+        </div>
+
+        <div class="space-y-3 text-base">
+          <!-- 德國 -->
+          <div class="bg-plumPink/20 border-[1.5px] border-hakataBlue rounded-xl p-3">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-black text-lg text-hakataBlue">🇩🇪 德國（慕尼黑 / 國王湖區）</span>
+              <span class="text-xs font-black bg-white px-2.5 py-0.5 rounded-full border border-hakataBlue">退稅門檻：€50.01</span>
+            </div>
+            <p class="text-sm text-hakataBlue/90">
+              <strong>必買伴手禮：</strong>雙人牌 Zwilling 刀具組、百靈油 China Oel、dm 藥妝安瓶/發泡錠、RIMOWA 行李箱、德國世家保養品、巴伐利亞啤酒杯。
+            </p>
+          </div>
+
+          <!-- 瑞士 -->
+          <div class="bg-plumPink/20 border-[1.5px] border-hakataBlue rounded-xl p-3">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-black text-lg text-hakataBlue">🇨🇭 瑞士（琉森 / 少女峰 / 策馬特）</span>
+              <span class="text-xs font-black bg-white px-2.5 py-0.5 rounded-full border border-hakataBlue">退稅門檻：CHF 300</span>
+            </div>
+            <p class="text-sm text-hakataBlue/90">
+              <strong>必買伴手禮：</strong>Victorinox 瑞士刀（免費刻字）、Läderach 手工新鮮巧克力、Swiss Miss / Cailler 巧克力、瑞士機械錶、Mammut 長毛象雪衣、Ricola 喉糖。
+            </p>
+          </div>
+
+          <!-- 義大利 -->
+          <div class="bg-plumPink/20 border-[1.5px] border-hakataBlue rounded-xl p-3">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-black text-lg text-hakataBlue">🇮🇹 義大利（米蘭）</span>
+              <span class="text-xs font-black bg-white px-2.5 py-0.5 rounded-full border border-hakataBlue">退稅門檻：€70.01</span>
+            </div>
+            <p class="text-sm text-hakataBlue/90">
+              <strong>必買伴手禮：</strong>Bialetti 摩卡壺、Marvis 牙膏、Santa Maria Novella 百年修道院香氛、蕾莉歐 L'Erbolario、精品皮件、松露醬與巴薩米克醋。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 旅遊資訊速查：緊急聯絡電話、餐廳訂位與保險資料 -->
+      <section class="journal-card p-4 bg-white">
+        <h2 class="text-xl font-black text-hakataBlue flex items-center gap-2 mb-3">
+          <span>🆘</span> 緊急聯絡電話與重要備忘
+        </h2>
+
+        <!-- 三國緊急電話對照表 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3 text-sm">
+          <div class="bg-mentaikoRed/10 border-[1.5px] border-mentaikoRed rounded-xl p-3">
+            <div class="font-black text-base text-mentaikoRed mb-1">🇩🇪 德國緊急電話</div>
+            <div>• 報警：<strong>110</strong></div>
+            <div>• 消防／救護：<strong>112</strong></div>
+            <div class="text-xs mt-1 text-hakataBlue/80">駐慕尼黑辦事處急難：<br>+49-175-577-7063</div>
+          </div>
+          <div class="bg-mentaikoRed/10 border-[1.5px] border-mentaikoRed rounded-xl p-3">
+            <div class="font-black text-base text-mentaikoRed mb-1">🇨🇭 瑞士緊急電話</div>
+            <div>• 報警：<strong>117</strong>（歐盟通用 112）</div>
+            <div>• 消防：<strong>118</strong>｜救護：<strong>144</strong></div>
+            <div class="text-xs mt-1 text-hakataBlue/80">駐瑞士代表處急難：<br>+41-79-373-8481</div>
+          </div>
+          <div class="bg-mentaikoRed/10 border-[1.5px] border-mentaikoRed rounded-xl p-3">
+            <div class="font-black text-base text-mentaikoRed mb-1">🇮🇹 義大利緊急電話</div>
+            <div>• 憲兵/報警：<strong>112 / 113</strong></div>
+            <div>• 消防：<strong>115</strong>｜救護：<strong>118</strong></div>
+            <div class="text-xs mt-1 text-hakataBlue/80">駐米蘭辦事處急難：<br>+39-335-182-1519</div>
+          </div>
+        </div>
+
+        <!-- 保險與餐廳訂位編號速查 -->
+        <div class="bg-paleMint border border-hakataBlue rounded-xl p-3 space-y-2 text-sm">
+          <div class="flex flex-wrap justify-between gap-1">
+            <span class="font-bold">🛡️ 申根旅遊平安險保單號：</span>
+            <span class="blank-tag">【空白：出發前填入保單號與海外急難專線】</span>
+          </div>
+          <div class="flex flex-wrap justify-between gap-1">
+            <span class="font-bold">🍽️ 慕尼黑 HB 皇家啤酒屋訂位：</span>
+            <span class="blank-tag">【空白：六人桌訂位編號】</span>
+          </div>
+          <div class="flex flex-wrap justify-between gap-1">
+            <span class="font-bold">🧀 策馬特起司鍋餐廳訂位：</span>
+            <span class="blank-tag">【空白：六人桌訂位編號】</span>
+          </div>
+          <div class="flex flex-wrap justify-between gap-1">
+            <span class="font-bold">🚂 冰河列車 / 伯連納列車訂位代號：</span>
+            <span class="blank-tag">【空白：填入 SBB 訂位代碼】</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 20天旅程總支出彙整表（自動加總所有天數記帳） -->
+      <section class="journal-card p-4 bg-white">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xl font-black text-hakataBlue flex items-center gap-2">
+            <span>🧾</span> 20天旅程總支出彙整
+          </h2>
+          <button type="button" onclick="copyExpenseSummary()"
+            class="bg-hakataBlue text-white text-sm font-bold px-3 py-1.5 rounded-xl">
+            📋 複製對帳明細
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 mb-3">
+          <div class="bg-lanternYellow/35 border-[1.5px] border-hakataBlue rounded-xl p-3">
+            <div class="text-xs font-bold text-hakataBlue/80">20天累計總花費（台幣）</div>
+            <div id="grand-total-twd" class="text-2xl font-black text-hakataBlue mt-0.5">NT$ 0</div>
+          </div>
+          <div class="bg-pineGreen/15 border-[1.5px] border-hakataBlue rounded-xl p-3">
+            <div class="text-xs font-bold text-hakataBlue/80">平均每人總分攤（÷ 6人）</div>
+            <div id="grand-total-per-person" class="text-2xl font-black text-pineGreen mt-0.5">NT$ 0</div>
+          </div>
+        </div>
+
+        <div id="grand-expense-breakdown" class="text-sm space-y-1.5 max-h-60 overflow-y-auto pr-1">
+          <!-- 由 JS 動態顯示有記帳的天數明細 -->
+        </div>
+      </section>
+
+      <!-- 返回主選單快捷按鈕 -->
+      <div class="pt-2">
+        <button type="button" onclick="scrollToTopMenu()"
+          class="w-full min-h-[58px] bg-hakataBlue text-white font-black text-lg rounded-2xl border-[1.5px] border-hakataBlue flex items-center justify-center gap-2 shadow-sm active:scale-[0.98]">
+          <span>⬆️</span> 返回主選單
+        </button>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- 自訂無干擾提示氣泡（取代 alert()） -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-hakataBlue text-white font-bold text-base px-5 py-3 rounded-2xl border-[1.5px] border-white shadow-lg">
+    已複製明細！
+  </div>
+
+  <!-- ==========================================================================
+       JavaScript 核心資料與互動邏輯
+       （所有示範資料與【空白】欄位皆集中於此，方便日後用記事本直接修改）
+       ========================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. 預設匯率與 LocalStorage 儲存鍵值
+    // =========================================================================
+    const STORAGE_KEYS = {
+      TODO: 'dsi2027_todo_v1',
+      PACKING: 'dsi2027_packing_v1',
+      COMPLETED_EVENTS: 'dsi2027_events_done_v1',
+      EXPENSES: 'dsi2027_expenses_v1',
+      RATES: 'dsi2027_rates_v1'
+    };
+
+    let exchangeRates = JSON.parse(localStorage.getItem(STORAGE_KEYS.RATES)) || {
+      EUR: 35.2,
+      CHF: 37.8,
+      USD: 32.5,
+      TWD: 1.0
+    };
+
+    // =========================================================================
+    // 2. 出發前準備清單預設資料（行前待辦 10 項 + 行李準備 22 項）
+    // =========================================================================
+    const DEFAULT_TODOS = [
+      { id: 't1', text: '確認六人護照效期（需離境日 2027/02/15 起算滿 6 個月以上）', done: false },
+      { id: 't2', text: '購買 15 天或 20 天瑞士半價卡 (Swiss Half Fare Card) 並綁定 SBB App', done: false },
+      { id: 't3', text: '預訂「冰河列車 (Glacier Express)」與「伯連納列車」六人景觀座位', done: false },
+      { id: 't4', text: '預訂新天鵝堡 (Neuschwanstein) 官方英文/中文導覽場次門票', done: false },
+      { id: 't5', text: '投保符合歐洲申根醫療規定之旅遊平安險＋不便險（六人份英文保單）', done: false },
+      { id: 't6', text: '開通歐洲多國 5G 漫遊或購買 20 天實體 SIM / eSIM（含瑞士流量！）', done: false },
+      { id: 't7', text: '開啟六張信用卡海外刷卡功能與預借現金密碼（歐洲無人售票機需 PIN 碼）', done: false },
+      { id: 't8', text: '兌換歐元 (EUR) 與瑞士法郎 (CHF) 現金（建議準備小額紙鈔與硬幣上廁所）', done: false },
+      { id: 't9', text: '下載離線地圖 (Google Maps / Maps.me) 與 SBB、DB、MeteoSwiss 氣象 App', done: false },
+      { id: 't10', text: '列印紙本備份：機票、飯店訂房確認單、火車票、保險證明（六人各一份）', done: false }
+    ];
+
+    const DEFAULT_PACKING = [
+      { id: 'p1', text: '【證件】護照正本、護照影本、大頭照2張、國際駕照（備用）', done: false },
+      { id: 'p2', text: '【錢財】歐元現金、瑞士法郎現金、2張不同發卡組織信用卡、防盜貼身腰包', done: false },
+      { id: 'p3', text: '【上衣】防風防水雪衣外套（Gore-Tex 等級最佳，抗零下 -15°C）', done: false },
+      { id: 'p4', text: '【上衣】輕羽絨中層外套或刷毛衣（室內暖氣強，洋蔥式穿脫必備）', done: false },
+      { id: 'p5', text: '【上衣】美麗諾羊毛發熱衣 × 3～4 件（排汗保暖不臭）', done: false },
+      { id: 'p6', text: '【下著】防風防潑水雪褲或刷毛長褲 × 2～3 件、發熱內搭褲', done: false },
+      { id: 'p7', text: '【鞋襪】高筒防水防滑雪靴（鞋底刻紋深）＋簡易冰爪（策馬特/少女峰步行用）', done: false },
+      { id: 'p8', text: '【鞋襪】厚羊毛襪 × 5 雙、室內飯店輕便拖鞋（歐洲飯店多無提供拖鞋）', done: false },
+      { id: 'p9', text: '【保暖】毛帽（需遮耳）、觸控防風防水手套、厚圍巾或脖圍', done: false },
+      { id: 'p10', text: '【防曬】高係數雪地太陽眼鏡（防雪盲必備！）、防曬乳、高保濕護唇膏', done: false },
+      { id: 'p11', text: '【電器】歐洲雙圓孔轉接頭（德義 Type C/F、瑞士專用六角扁型 Type J 轉接頭！）', done: false },
+      { id: 'p12', text: '【電器】多孔 USB-C 充電器、行動電源（低溫耗電快，務必隨身放貼身口袋）', done: false },
+      { id: 'p13', text: '【醫藥】高山症預防藥（丹木斯，上少女峰 3,454m / 馬特洪峰 3,883m 備用）', done: false },
+      { id: 'p14', text: '【醫藥】感冒藥、止痛退燒藥、腸胃藥、暈車藥（山路與登山列車用）、OK繃', done: false },
+      { id: 'p15', text: '【保養】高滋潤身體乳液、護手霜、保濕面膜（歐洲冬季室內暖氣極度乾燥）', done: false },
+      { id: 'p16', text: '【盥洗】個人牙刷牙膏、洗面乳、梳子（歐洲環保旅館多不主動提供牙刷）', done: false },
+      { id: 'p17', text: '【飲食】不鏽鋼保溫瓶（山上熱水貴，每天早上在飯店裝滿熱水帶著走）', done: false },
+      { id: 'p18', text: '【飲食】台灣泡麵、沖泡湯包、維他命 C 發泡錠（思鄉與補充蔬果纖維）', done: false },
+      { id: 'p19', text: '【生活】暖暖包（貼式＋手握式各一包）、摺疊雨傘（防雪水融化）', done: false },
+      { id: 'p20', text: '【行李】28吋耐摔行李箱（冰河列車建議一人一件大箱＋隨身後背包）', done: false },
+      { id: 'p21', text: '【行李】行李秤（回程採買退稅防超重）、折疊購物袋（歐洲超市塑膠袋需付費）', done: false },
+      { id: 'p22', text: '【交通】SBB 行動電源充電線（查票需出示手機 QR Code，務必保持手機有電）', done: false }
+    ];
+
+    // =========================================================================
+    // 3. 20天完整行程資料（依上傳 Excel 行程表整理，2/4起標示農曆日，未定資訊標示【空白】）
+    // =========================================================================
+    const ITINERARY_DAYS = [
+      {
+        day: 1,
+        dateStr: '2027/01/27',
+        shortDate: '1/27',
+        weekday: '三',
+        lunar: '',
+        isHoliday: false,
+        title: '桃園機場集合出發 → 飛往德國慕尼黑',
+        region: '🇹🇼 台灣 → 🇩🇪 德國（機上）',
+        weather: { icon: '✈️', temp: '機上恆溫 22°C', rain: '0%', outfit: '建議穿寬鬆透氣長袖＋連帽外套，隨身攜帶頸枕、保濕噴霧與牙刷。' },
+        hotel: { name: '夜宿長程航班機上（第1晚）', address: '桃園國際機場 T2 → 慕尼黑機場 MUC', station: '桃園機場捷運 A12/A13', mapQuery: 'Taoyuan International Airport' },
+        diagram: {
+          amArrow: '台北集合 → 桃園機場報到托運（車程約 50 分）',
+          pmArrow: '23:40 班機起飛 → 跨夜直飛德國慕尼黑（飛行 13 小時 50 分）',
+          distance: '9,380 km（航程）',
+          duration: '飛行 13h 50m',
+          altitude: '機艙氣壓海拔 2,400m'
+        },
+        events: [
+          {
+            id: 'd1_e1', time: '20:30', type: 'hotel', title: '桃園國際機場六人會合與行李托運',
+            stay: '3 小時', mustGo: false,
+            desc: '六位成人於出發前 3 小時抵達機場櫃檯辦理登機手續，確認六件行李直掛慕尼黑 (MUC)。',
+            mapQuery: 'Taoyuan International Airport',
+            transitNext: { mode: '✈️ 國際航班', route: 'TPE 桃園 → MUC 慕尼黑', from: '桃園機場', to: '慕尼黑機場', duration: '13小時50分', walk: '登機門步行 10 分' }
+          },
+          {
+            id: 'd1_e2', time: '23:40', type: 'hotel', title: '搭乘直飛航班前往德國慕尼黑',
+            stay: '跨夜飛行', mustGo: false,
+            desc: '示範航班時間（請依實際訂票調整）。調整手錶為德國時間（慢台灣 7 小時），機上充分休息。',
+            mapQuery: 'Munich Airport'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd1_r1', time: '20:30', type: 'hotel', title: '機場貴賓室或免稅店休憩（雨天無影響）',
+            stay: '3 小時', mustGo: false,
+            desc: '全室內機場動線，出發前最後確認歐洲網卡與轉接頭。',
+            mapQuery: 'Taoyuan International Airport'
+          }
+        ]
+      },
+      {
+        day: 2,
+        dateStr: '2027/01/28',
+        shortDate: '1/28',
+        weekday: '四',
+        lunar: '',
+        isHoliday: false,
+        title: '抵達慕尼黑 → 瑪麗恩廣場・新市政廳・皇家啤酒屋',
+        region: '🇩🇪 德國・慕尼黑 Munich',
+        weather: { icon: '⛅', temp: '-3°C ~ 3°C', rain: '25%', outfit: '防風羽絨外套＋毛帽圍巾，市區石板路易有殘雪建議穿防滑靴。' },
+        hotel: { name: '慕尼黑中央車站周邊飯店 【空白：待填飯店名】', address: 'Bahnhofplatz, 80335 München, Germany 【空白】', station: 'München Hbf 步行 4 分鐘', mapQuery: 'München Hauptbahnhof' },
+        diagram: {
+          amArrow: '慕尼黑機場 MUC → S-Bahn S8/S1 進市區（車程 40 分）→ 飯店寄放行李',
+          pmArrow: '步行漫遊瑪麗恩廣場 → 穀物市場 → 皇家啤酒屋晚餐（步行約 2.5 km）',
+          distance: '42 km',
+          duration: '搭車 40m + 步行 2h',
+          altitude: '520 m'
+        },
+        events: [
+          {
+            id: 'd2_e1', time: '06:30', type: 'hotel', title: '抵達慕尼黑機場 & 購買巴伐利亞邦票 / 團體票',
+            stay: '1.5 小時', mustGo: false,
+            desc: '入境通關提領行李後，於 DB 售票機購買「慕尼黑機場-市區團體一日票 (Airport-City-Day-Ticket Group，最多5人，6人需買2張或單程票)」。',
+            mapQuery: 'Munich Airport',
+            transitNext: { mode: '🚆 城市快鐵 S-Bahn', route: 'S8 或 S1 往市中心方向', from: 'München Flughafen', to: 'München Hbf', duration: '40 分鐘', walk: '至飯店步行 4 分鐘' }
+          },
+          {
+            id: 'd2_e2', time: '09:30', type: 'spot', title: '瑪麗恩廣場 (Marienplatz) & 新市政廳木偶鐘',
+            stay: '1.5 小時', mustGo: true,
+            desc: '慕尼黑心臟地帶！每日 11:00 與 12:00 新市政廳塔樓有著名的壁鐘木偶報時表演（示範行程）。',
+            mapQuery: 'Marienplatz Munich',
+            transitNext: { mode: '🚶 徒步漫遊', route: '沿廣場南側步行', from: '瑪麗恩廣場', to: '穀物市場', duration: '4 分鐘 (300m)', walk: '全程平面步行' }
+          },
+          {
+            id: 'd2_e3', time: '11:30', type: 'food', title: '午餐：穀物市場 (Viktualienmarkt) 巴伐利亞白香腸',
+            stay: '1.5 小時', mustGo: false,
+            desc: '【示範推薦】傳統巴伐利亞小吃：慕尼黑水煮白香腸 (Weißwurst) 配甜芥末與扭結麵包 (Brezel)，預算約 €15–20/人，現場自由選攤無需訂位。',
+            mapQuery: 'Viktualienmarkt Munich',
+            transitNext: { mode: '🚶 徒步漫遊', route: '穿過老城區街道', from: '穀物市場', to: '皇家啤酒屋', duration: '7 分鐘 (550m)', walk: '全程步行' }
+          },
+          {
+            id: 'd2_e4', time: '14:00', type: 'shop', title: '考芬格大街 (Kaufingerstraße) & 雙人牌旗艦店',
+            stay: '2.5 小時', mustGo: false,
+            desc: '慕尼黑最熱鬧步行購物街，可採買防寒裝備、dm 藥妝與雙人牌刀具。滿 €50.01 記得索取退稅單，營業時間至 20:00。',
+            mapQuery: 'Kaufingerstraße Munich',
+            transitNext: { mode: '🚶 徒步前往', route: '往 Platzl 廣場方向', from: '考芬格大街', to: 'Hofbräuhaus', duration: '8 分鐘 (650m)', walk: '全程步行' }
+          },
+          {
+            id: 'd2_e5', time: '18:00', type: 'food', title: '晚餐：皇家啤酒屋 (Hofbräuhaus München)',
+            stay: '2 小時', mustGo: true,
+            desc: '【示範推薦】百年歷史巴伐利亞料理！招牌菜：烤豬腳 (Schweinshaxe)、1公升黑啤酒。預算約 €28–38/人，六人同行強烈建議提前官網預約大桌。',
+            mapQuery: 'Hofbräuhaus München'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd2_r1', time: '10:00', type: 'spot', title: '雨備方案：慕尼黑王宮 (Münchner Residenz) 室內宮殿',
+            stay: '2.5 小時', mustGo: true,
+            desc: '德國最大的市內宮殿，全室內華麗廳堂與珍寶館，完全不受風雪影響。',
+            mapQuery: 'Münchner Residenz'
+          },
+          {
+            id: 'd2_r2', time: '14:00', type: 'spot', title: '雨備方案：BMW 世界 (BMW Welt) 與博物館',
+            stay: '2.5 小時', mustGo: false,
+            desc: '搭乘地鐵 U3 直達 Olympiazentrum 站，免費參觀最新款名車與未來概念車展示。',
+            mapQuery: 'BMW Welt Munich'
+          }
+        ]
+      },
+      {
+        day: 3,
+        dateStr: '2027/01/29',
+        shortDate: '1/29',
+        weekday: '五',
+        lunar: '',
+        isHoliday: false,
+        title: '慕尼黑 → 貝希特斯加登 → 德國國王湖 (Königssee)',
+        region: '🇩🇪 德國・貝希特斯加登 Berchtesgaden',
+        weather: { icon: '❄️', temp: '-6°C ~ 0°C', rain: '35%', outfit: '極地保暖裝備！湖面與船上體感溫度極低，務必戴毛帽、厚手套與防水雪靴。' },
+        hotel: { name: '貝希特斯加登車站周邊旅館 【空白：待填飯店名】', address: 'Bahnhofplatz, 83471 Berchtesgaden, Germany 【空白】', station: 'Berchtesgaden Hbf 步行 3 分鐘', mapQuery: 'Berchtesgaden Hauptbahnhof' },
+        diagram: {
+          amArrow: '慕尼黑 Hbf → 搭火車至 Berchtesgaden（約 2h 30m）→ 轉 841 公車至國王湖',
+          pmArrow: '國王湖電動船至紅蔥頭教堂 → 碼頭午餐 → 耶拿峰纜車或返回小鎮住宿',
+          distance: '165 km',
+          duration: '火車公車 3h + 遊船 1.5h',
+          altitude: '603 m（國王湖面）'
+        },
+        events: [
+          {
+            id: 'd3_e1', time: '07:55', type: 'hotel', title: '慕尼黑中央車站出發前往貝希特斯加登',
+            stay: '2.5 小時', mustGo: false,
+            desc: '使用「巴伐利亞邦票 (Bayern-Ticket，1張最多5人，6人購買2張最划算)」搭乘 BRB 區域火車（Freilassing 轉車），抵達後先至飯店寄放行李。',
+            mapQuery: 'Berchtesgaden Hauptbahnhof',
+            transitNext: { mode: '🚌 RVO 公車 841/842', route: '往 Königssee 方向（持邦票免費搭乘）', from: 'Berchtesgaden Hbf', to: 'Königssee Parkplatz', duration: '12 分鐘', walk: '下車步行 5 分鐘至碼頭' }
+          },
+          {
+            id: 'd3_e2', time: '11:15', type: 'spot', title: '國王湖電動遊船 & 聖巴多羅買紅蔥頭教堂',
+            stay: '2.5 小時', mustGo: true,
+            desc: '德國最純淨翡翠湖泊！冬季遊船行駛至 St. Bartholomä 紅蔥頭教堂，船長會於回音壁吹奏小號。雪景映襯紅圓頂教堂絕美！（注意冬季不上 Obersee 上湖）',
+            mapQuery: 'St. Bartholomä Königssee',
+            transitNext: { mode: '⛴️ 回程電動遊船', route: 'St. Bartholomä → 國王湖碼頭', from: '紅蔥頭教堂碼頭', to: 'Königssee Seelände', duration: '35 分鐘', walk: '步行 3 分鐘至湖畔餐廳' }
+          },
+          {
+            id: 'd3_e3', time: '14:00', type: 'food', title: '午餐：國王湖畔煙燻鱒魚餐廳 (Fischerei)',
+            stay: '1.5 小時', mustGo: true,
+            desc: '【示範推薦】必吃國王湖現撈煙燻鱒魚 (Räucherfisch) 搭配馬鈴薯沙拉，預算約 €18–25/人，無需訂位。',
+            mapQuery: 'Königssee Seelände',
+            transitNext: { mode: '🚌 RVO 公車 841', route: '返回貝希特斯加登火車站', from: 'Königssee', to: 'Berchtesgaden Hbf', duration: '12 分鐘', walk: '步行至飯店辦理入住' }
+          },
+          {
+            id: 'd3_e4', time: '18:30', type: 'food', title: '晚餐：貝希特斯加登老城區巴伐利亞餐館',
+            stay: '1.5 小時', mustGo: false,
+            desc: '【示範推薦】推薦餐廳 Gasthof BierAdam，招牌燉牛肉與德式香腸拼盤，預算約 €22–30/人，建議請飯店代訂六人位。',
+            mapQuery: 'Gasthof BierAdam Berchtesgaden'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd3_r1', time: '11:00', type: 'spot', title: '暴風雪備案：貝希特斯加登鹽礦探險 (Salzbergwerk)',
+            stay: '2.5 小時', mustGo: true,
+            desc: '全年恆溫 12°C 地下鹽礦！換穿礦工服搭乘小火車深入地底、體驗雙人木滑梯與地下鹽湖渡船，完全不受暴風雪影響。',
+            mapQuery: 'Salzbergwerk Berchtesgaden'
+          }
+        ]
+      },
+      {
+        day: 4,
+        dateStr: '2027/01/30',
+        shortDate: '1/30',
+        weekday: '六',
+        lunar: '',
+        isHoliday: true,
+        title: '貝希特斯加登 → 慕尼黑轉車 → 富森 (Füssen) 新天鵝堡山腳',
+        region: '🇩🇪 德國・富森 Füssen（週六假日）',
+        weather: { icon: '🌨️', temp: '-5°C ~ 1°C', rain: '40%', outfit: '長途火車移動日，建議穿脫方便的多層次保暖穿搭。' },
+        hotel: { name: '富森老城區飯店 【空白：待填飯店名】', address: 'Bahnhofstraße, 87629 Füssen, Germany 【空白】', station: 'Füssen Bahnhof 步行 3 分鐘', mapQuery: 'Füssen Bahnhof' },
+        diagram: {
+          amArrow: '貝希特斯加登 → 火車返回慕尼黑 Hbf（約 2h 35m）',
+          pmArrow: '慕尼黑 Hbf → 區域火車直達富森 Füssen（約 2h）→ 富森老城晚餐',
+          distance: '285 km',
+          duration: '火車轉乘共約 5h',
+          altitude: '808 m'
+        },
+        events: [
+          {
+            id: 'd4_e1', time: '09:30', type: 'hotel', title: '貝希特斯加登出發前往富森（經慕尼黑轉車）',
+            stay: '5 小時', mustGo: false,
+            desc: '全程使用巴伐利亞邦票（週末全天適用，無需等 9 點後！），於慕尼黑中央車站轉乘往 Füssen 的區域火車，沿途欣賞阿爾卑斯山麓雪原。',
+            mapQuery: 'Füssen Bahnhof',
+            transitNext: { mode: '🚶 徒步入住', route: '出站步行至富森飯店', from: 'Füssen Bahnhof', to: '富森老城飯店', duration: '3 分鐘', walk: '全程平面步行' }
+          },
+          {
+            id: 'd4_e2', time: '15:30', type: 'spot', title: '富森浪漫大道終點 & 萊希瀑布 (Lechfall) 散步',
+            stay: '1.5 小時', mustGo: false,
+            desc: '漫步色彩繽紛的富森老街，步行至碧綠的萊希河階梯瀑布拍照，為明日新天鵝堡儲備體力。',
+            mapQuery: 'Lechfall Füssen',
+            transitNext: { mode: '🚶 徒步返回', route: '沿老街返回餐廳區', from: '萊希瀑布', to: '富森老城中心', duration: '12 分鐘 (900m)', walk: '全程步行' }
+          },
+          {
+            id: 'd4_e3', time: '18:00', type: 'food', title: '晚餐：富森傳統施瓦本料理餐廳',
+            stay: '1.5 小時', mustGo: false,
+            desc: '【示範推薦】Gasthof Krone 騎士主題餐廳，必點施瓦本起司麵疙瘩 (Käsespätzle) 與烤豬排，預算約 €24–32/人，週末建議預約。',
+            mapQuery: 'Gasthof Krone Füssen'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd4_r1', time: '15:30', type: 'spot', title: '雨備方案：聖芒修道院博物館 (Museum der Stadt Füssen)',
+            stay: '1.5 小時', mustGo: false,
+            desc: '巴洛克式華麗修道院與歐洲古樂器珍藏館，距離飯店步行 5 分鐘。',
+            mapQuery: 'Museum der Stadt Füssen'
+          }
+        ]
+      },
+      {
+        day: 5,
+        dateStr: '2027/01/31',
+        shortDate: '1/31',
+        weekday: '日',
+        lunar: '',
+        isHoliday: true,
+        title: '夢幻雪中童話：新天鵝堡 (Neuschwanstein) → 瑞士琉森 (Luzern)',
+        region: '🇩🇪 德國富森 → 🇨🇭 瑞士琉森（週日假日）',
+        weather: { icon: '❄️', temp: '-4°C ~ 2°C', rain: '30%', outfit: '新天鵝堡上坡路面易結冰，務必穿高抓地力防水雪靴！' },
+        hotel: { name: '琉森火車站 / 卡貝爾橋周邊飯店 【空白：待填飯店名】', address: 'Zentralstrasse, 6003 Luzern, Switzerland 【空白】', station: 'Luzern Bahnhof 步行 5 分鐘', mapQuery: 'Luzern Bahnhof' },
+        diagram: {
+          amArrow: '富森車站 → 78/73 公車至山腳 → 步行/馬車上新天鵝堡參觀',
+          pmArrow: '富森 → 火車經慕尼黑/蘇黎世跨境進入瑞士琉森（約 4h 30m）',
+          distance: '310 km',
+          duration: '城堡 3h + 跨境火車 4.5h',
+          altitude: '1,008 m（新天鵝堡）'
+        },
+        events: [
+          {
+            id: 'd5_e1', time: '08:15', type: 'spot', title: '新天鵝堡 (Schloss Neuschwanstein) 冬季童話巡禮',
+            stay: '3 小時', mustGo: true,
+            desc: '先將大件行李寄放於富森車站置物櫃。搭 78 號公車至 Hohenschwangau，依預約場次入內參觀（瑪麗安橋冬季若因積雪封閉請勿強行進入）。',
+            mapQuery: 'Neuschwanstein Castle',
+            transitNext: { mode: '🚌 公車 78 號', route: '返回富森火車站取行李', from: 'Hohenschwangau', to: 'Füssen Bahnhof', duration: '10 分鐘', walk: '步行至車站月台' }
+          },
+          {
+            id: 'd5_e2', time: '12:00', type: 'food', title: '午餐：富森車站周邊簡餐或火車便當',
+            stay: '1 小時', mustGo: false,
+            desc: '【示範推薦】購買現烤三明治、熱咖啡與點心帶上跨境長途火車享用，預算約 €12–16/人。',
+            mapQuery: 'Füssen Bahnhof',
+            transitNext: { mode: '🚆 德瑞跨境火車', route: 'Füssen → Buchloe → Zürich HB → Luzern', from: 'Füssen (德國)', to: 'Luzern (瑞士)', duration: '約 4 小時 30 分', walk: '抵達瑞士！步行 5 分至飯店' }
+          },
+          {
+            id: 'd5_e3', time: '18:30', type: 'food', title: '晚餐：琉森老城區瑞士起司火鍋或 Coop 超市烤雞',
+            stay: '1.5 小時', mustGo: false,
+            desc: '【示範推薦】初抵瑞士體驗物價！可選擇 Restaurant Fritschi 傳統起司鍋（約 CHF 35/人）或車站地下 Coop 超市購買現烤全雞、沙拉回飯店享用（約 CHF 15/人）。',
+            mapQuery: 'Kapellbrücke Luzern'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd5_r1', time: '08:30', type: 'spot', title: '雨雪備案：新天鵝堡內部導覽照常開放',
+            stay: '2.5 小時', mustGo: true,
+            desc: '城堡內部導覽全為室內行程，不受天候影響；山腳另有巴伐利亞國王博物館可室內參觀。',
+            mapQuery: 'Museum of the Bavarian Kings'
+          }
+        ]
+      },
+      {
+        day: 6,
+        dateStr: '2027/02/01',
+        shortDate: '2/1',
+        weekday: '一',
+        lunar: '',
+        isHoliday: false,
+        title: '琉森深度遊：皮拉圖斯山 (Pilatus) 或瑞吉山 (Rigi)＋卡貝爾橋',
+        region: '🇨🇭 瑞士・琉森 Luzern',
+        weather: { icon: '☀️', temp: '-3°C ~ 4°C', rain: '20%', outfit: '山頂（海拔 2,132m）風大寒冷，需備防風雪衣與太陽眼鏡。' },
+        hotel: { name: '琉森火車站 / 卡貝爾橋周邊飯店（續住第2晚）', address: 'Zentralstrasse, 6003 Luzern, Switzerland 【空白】', station: 'Luzern Bahnhof 步行 5 分鐘', mapQuery: 'Luzern Bahnhof' },
+        diagram: {
+          amArrow: '琉森 → 1號公車至 Kriens → 全景高空纜車直達皮拉圖斯山頂（約 45m）',
+          pmArrow: '下山返回琉森 → 垂死獅子像 → 卡貝爾木橋 → 琉森老城購物',
+          distance: '28 km',
+          duration: '纜車 1.5h + 市區步行 2.5h',
+          altitude: '2,132 m（皮拉圖斯峰）'
+        },
+        events: [
+          {
+            id: 'd6_e1', time: '09:00', type: 'spot', title: '皮拉圖斯山 (Mount Pilatus) 冬季雪峰纜車之旅',
+            stay: '3.5 小時', mustGo: true,
+            desc: '冬季齒軌列車停駛，改從 Kriens 搭乘全景貢多拉＋「龍之乘」大纜車直登 2,132m 峰頂，俯瞰結冰的琉森湖與阿爾卑斯群峰（持半價卡享5折）。',
+            mapQuery: 'Pilatus Kulm',
+            transitNext: { mode: '🚡 纜車 + 1號公車', route: 'Pilatus Kulm → Kriens → Luzern Bahnhof', from: '皮拉圖斯山頂', to: '琉森車站', duration: '45 分鐘', walk: '轉乘公車往獅子像' }
+          },
+          {
+            id: 'd6_e2', time: '13:00', type: 'food', title: '午餐：琉森湖畔景觀餐廳 (Rathaus Brauerei)',
+            stay: '1.5 小時', mustGo: false,
+            desc: '【示範推薦】位於羅伊斯河畔市政廳旁，自釀精釀啤酒搭配瑞士薯餅 (Rösti) 與小牛肉，預算約 CHF 32–42/人，建議預約河景座。',
+            mapQuery: 'Rathaus Brauerei Luzern',
+            transitNext: { mode: '🚶 徒步漫遊', route: '穿過老城區廣場', from: '市政廳啤酒屋', to: '垂死獅子像', duration: '12 分鐘 (950m)', walk: '全程平面步行' }
+          },
+          {
+            id: 'd6_e3', time: '15:00', type: 'spot', title: '垂死獅子像 (Löwendenkmal) & 卡貝爾木橋',
+            stay: '1.5 小時', mustGo: true,
+            desc: '馬克吐溫譽為「世界上最悲傷、最動人的石雕」，隨後漫步歐洲最古老的木造有頂橋樑「卡貝爾橋」與八角水塔。',
+            mapQuery: 'Lion Monument Lucerne',
+            transitNext: { mode: '🚶 徒步前往', route: '沿天鵝廣場步行', from: '卡貝爾橋', to: '天鵝廣場商圈', duration: '3 分鐘', walk: '全程步行' }
+          },
+          {
+            id: 'd6_e4', time: '16:45', type: 'shop', title: '天鵝廣場 (Schwanenplatz) 瑞士名錶與 Läderach 巧克力',
+            stay: '1.5 小時', mustGo: false,
+            desc: 'Bucherer 寶齊萊旗艦店、Victorinox 瑞士刀刻字與現剝新鮮巧克力。單筆滿 CHF 300 記得索取瑞士退稅單，營業至 18:30。',
+            mapQuery: 'Schwanenplatz Luzern'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd6_r1', time: '09:30', type: 'spot', title: '雨雪備案：瑞士交通博物館 (Verkehrshaus der Schweiz)',
+            stay: '3.5 小時', mustGo: true,
+            desc: '全瑞士人氣第一的室內博物館！展示歷代火車頭、飛機、纜車與巧克力冒險世界互動館，搭 6/8 號公車 10 分鐘直達。',
+            mapQuery: 'Swiss Museum of Transport'
+          }
+        ]
+      },
+      {
+        day: 7,
+        dateStr: '2027/02/02',
+        shortDate: '2/2',
+        weekday: '二',
+        lunar: '',
+        isHoliday: false,
+        title: '琉森 → 黃金列車景觀線 → 格林德瓦 (Grindelwald) 夢幻山坡',
+        region: '🇨🇭 瑞士・少女峰山腳 Grindelwald',
+        weather: { icon: '⛅', temp: '-6°C ~ 1°C', rain: '25%', outfit: '山谷雪地積雪深，務必穿防水防滑雪靴與保暖中層。' },
+        hotel: { name: '格林德瓦車站周邊木屋飯店 【空白：待填飯店名】', address: 'Dorfstrasse, 3818 Grindelwald, Switzerland 【空白】', station: 'Grindelwald Bahnhof 步行 4 分鐘', mapQuery: 'Grindelwald Bahnhof' },
+        diagram: {
+          amArrow: '琉森 → 黃金列車 Luzern-Interlaken Express（約 1h 50m）→ 轉山區列車至格林德瓦',
+          pmArrow: '飯店寄放行李 → 漫步格林德瓦夢幻山坡 → 艾格峰北壁日落欣賞',
+          distance: '92 km',
+          duration: '景觀火車 2h 35m + 散步 1.5h',
+          altitude: '1,034 m（格林德瓦）'
+        },
+        events: [
+          {
+            id: 'd7_e1', time: '09:06', type: 'spot', title: '搭乘黃金列車景觀線 (Luzern–Interlaken Express)',
+            stay: '2.5 小時', mustGo: true,
+            desc: '大面全景觀景窗飽覽布里恩茨湖 (Lake Brienz) 土耳其藍湖水與雪白木屋群（坐右側視野最佳！），於 Interlaken Ost 轉乘 BOB 齒軌火車直上格林德瓦。',
+            mapQuery: 'Interlaken Ost',
+            transitNext: { mode: '🚆 BOB 山區火車', route: 'Interlaken Ost → Grindelwald', from: '因特拉肯東站', to: '格林德瓦站', duration: '35 分鐘', walk: '步行 4 分鐘至飯店寄放行李' }
+          },
+          {
+            id: 'd7_e2', time: '12:30', type: 'food', title: '午餐：格林德瓦大街歐風咖啡館簡餐',
+            stay: '1.5 小時', mustGo: false,
+            desc: '【示範推薦】Ringgenberg 烘培咖啡廳或 C und M Café，享用熱濃湯、鹹派與肉桂捲，預算約 CHF 22–30/人。',
+            mapQuery: 'Grindelwald Dorfstrasse',
+            transitNext: { mode: '🚶 雪地散步', route: '沿小鎮主街與觀景步道', from: '格林德瓦中心', to: '夢幻山坡觀景點', duration: '15 分鐘', walk: '注意路面防滑' }
+          },
+          {
+            id: 'd7_e3', time: '14:30', type: 'spot', title: '格林德瓦「夢幻山坡」雪景與艾格峰北壁夕照',
+            stay: '2 小時', mustGo: true,
+            desc: '仰望垂直落差超過 1,800 公尺的艾格峰北壁 (Eiger North Face)，冬季白雪覆蓋整片山坡木屋，宛如明信片仙境。',
+            mapQuery: 'Grindelwald',
+            transitNext: { mode: '🚶 徒步返回', route: '返回主街餐廳區', from: '觀景步道', to: '飯店周邊餐廳', duration: '10 分鐘', walk: '全程步行' }
+          },
+          {
+            id: 'd7_e4', time: '18:30', type: 'food', title: '晚餐：瑞士傳統瓦萊州起司鍋與烤起司 (Raclette)',
+            stay: '1.5 小時', mustGo: true,
+            desc: '【示範推薦】Restaurant Barry\'s 或 Onkel Tom\'s Hütte（手工窯烤披薩與起司鍋），預算約 CHF 32–45/人，六人務必提前訂位。',
+            mapQuery: 'Restaurant Barrys Grindelwald'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd7_r1', time: '14:30', type: 'spot', title: '暴風雪備案：格林德瓦運動中心室內泳池與桑拿 SPA',
+            stay: '2.5 小時', mustGo: false,
+            desc: 'Sportzentrum Grindelwald 設有室內溫水游泳池、滑水道與阿爾卑斯景觀芬蘭浴，暴風雪天泡湯最享受。',
+            mapQuery: 'Sportzentrum Grindelwald'
+          }
+        ]
+      },
+      {
+        day: 8,
+        dateStr: '2027/02/03',
+        shortDate: '2/3',
+        weekday: '三',
+        lunar: '',
+        isHoliday: false,
+        title: '歐洲屋脊：少女峰 (Jungfraujoch 3,454m) 冰宮與阿萊奇冰河',
+        region: '🇨🇭 瑞士・少女峰 Jungfraujoch',
+        weather: { icon: '☀️', temp: '-14°C ~ -8°C', rain: '15%', outfit: '全套抗寒雪裝！海拔 3,454m 氣溫零下十幾度，慢步走防高山症。' },
+        hotel: { name: '格林德瓦車站周邊木屋飯店（續住第2晚）', address: 'Dorfstrasse, 3818 Grindelwald, Switzerland 【空白】', station: 'Grindelwald Bahnhof 步行 4 分鐘', mapQuery: 'Grindelwald Bahnhof' },
+        diagram: {
+          amArrow: '格林德瓦終點站 → 艾格快線纜車 (15m) → 少女峰齒軌列車登頂 (26m)',
+          pmArrow: '斯芬克斯觀景台・冰宮 → 下山經溫根 Wengen 轉往勞特布魯嫩瀑布小鎮 → 返回格林德瓦',
+          distance: '36 km',
+          duration: '纜車火車 2.5h + 山上 3.5h',
+          altitude: '3,454 m（歐洲最高火車站）'
+        },
+        events: [
+          {
+            id: 'd8_e1', time: '08:15', type: 'spot', title: '搭乘「艾格快線 (Eiger Express)」＋少女峰齒軌登頂',
+            stay: '4 小時', mustGo: true,
+            desc: '從 Grindelwald Terminal 搭最新三索纜車僅 15 分鐘直達艾格冰川站，無縫轉乘齒軌火車攻頂！必逛斯芬克斯觀景台、阿萊奇冰河、冰宮與歐洲最高郵局寄明信片。',
+            mapQuery: 'Jungfraujoch',
+            transitNext: { mode: '🚆 齒軌下山', route: 'Jungfraujoch → Kleine Scheidegg → Wengen → Lauterbrunnen', from: '少女峰頂', to: '勞特布魯嫩', duration: '1 小時 30 分', walk: '出站步行欣賞瀑布' }
+          },
+          {
+            id: 'd8_e2', time: '13:30', type: 'food', title: '午餐：山頂水晶餐廳或下山至溫根/勞特布魯嫩用餐',
+            stay: '1 小時', mustGo: false,
+            desc: '【示範推薦】山頂自備辛拉麵杯麵（山上熱水約 CHF 5）或下山至 Lauterbrunnen 享用熱騰騰瑞士薯餅，預算約 CHF 20–30/人。',
+            mapQuery: 'Lauterbrunnen',
+            transitNext: { mode: '🚶 徒步欣賞', route: '沿 U 型冰河谷主街步行', from: '勞特布魯嫩車站', to: '施陶河瀑布觀景點', duration: '12 分鐘 (900m)', walk: '全程平面步行' }
+          },
+          {
+            id: 'd8_e3', time: '15:00', type: 'spot', title: '瀑布鎮勞特布魯嫩 (Lauterbrunnen) 冰柱奇觀',
+            stay: '1.5 小時', mustGo: true,
+            desc: '魔戒精靈谷瑞文戴爾原型！冬季 72 道瀑布結成壯觀冰柱垂掛在垂直岩壁上，隨後搭 BOB 火車經 Zweilütschinen 返回格林德瓦。',
+            mapQuery: 'Staubbach Falls Lauterbrunnen',
+            transitNext: { mode: '🚆 BOB 區域火車', route: 'Lauterbrunnen → Zweilütschinen → Grindelwald', from: '勞特布魯嫩', to: '格林德瓦', duration: '35 分鐘', walk: '返回飯店休息' }
+          },
+          {
+            id: 'd8_e4', time: '18:30', type: 'food', title: '晚餐：格林德瓦飯店餐廳或 Coop 超市採買自煮晚餐',
+            stay: '1.5 小時', mustGo: false,
+            desc: '【示範推薦】連續兩天高海拔活動，今晚可輕鬆採買瑞士起司、火腿、沙拉與熱湯，預算約 CHF 18–28/人。',
+            mapQuery: 'Coop Supermarkt Grindelwald'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd8_r1', time: '09:30', type: 'spot', title: '暴風雪備案（若山頂白牆停駛）：圖恩湖遊船＋圖恩城堡',
+            stay: '4 小時', mustGo: true,
+            desc: '若即時攝影顯示少女峰為大風雪白牆，改搭火車下山至 Interlaken West 轉往古城圖恩 (Thun)，參觀室內圖恩城堡博物館與有頂木橋商圈，省下高額少女峰票價！',
+            mapQuery: 'Thun Castle Switzerland'
+          }
+        ]
+      },
+      {
+        day: 9,
+        dateStr: '2027/02/04',
+        shortDate: '2/4',
+        weekday: '四',
+        lunar: '農曆廿八（立春）',
+        isHoliday: false,
+        title: 'First 菲斯特雪峰天空步道（或雪橇體驗）→ 移動至策馬特 (Zermatt)',
+        region: '🇨🇭 瑞士・格林德瓦 → 策馬特（農曆廿八）',
+        weather: { icon: '⛅', temp: '-7°C ~ 0°C', rain: '25%', outfit: '早晚溫差大，長途移動建議將大行李交由 SBB 托運或隨車放置行李架。' },
+        hotel: { name: '策馬特無車小鎮車站周邊飯店 【空白：待填飯店名】', address: 'Bahnhofstrasse, 3920 Zermatt, Switzerland 【空白】', station: 'Zermatt Bahnhof 步行 4 分鐘', mapQuery: 'Zermatt Bahnhof' },
+        diagram: {
+          amArrow: '格林德瓦 → First 纜車登頂（25m）→ 菲斯特懸崖天空步道（約 2.5h）',
+          pmArrow: '格林德瓦 → 火車經 Spiez、Visp 轉冰河齒軌火車進入策馬特（約 3h 15m）',
+          distance: '148 km',
+          duration: '纜車 1h + 轉乘火車 3h 15m',
+          altitude: '2,168 m（First）→ 1,620 m（策馬特）'
+        },
+        events: [
+          {
+            id: 'd9_e1', time: '08:45', type: 'spot', title: '菲斯特 (First) 纜車 & 懸崖天空步道 (Cliff Walk)',
+            stay: '2.5 小時', mustGo: true,
+            desc: '免費體驗懸掛在 2,168m 峭壁上的金屬天空步道，正面直擊艾格峰與冰河！體力佳者可租借雪橇體驗刺激的雪地滑行下山。',
+            mapQuery: 'First Cliff Walk by Tissot',
+            transitNext: { mode: '🚡 纜車下山', route: 'First → Grindelwald 站取行李', from: 'First 山頂站', to: 'Grindelwald 車站', duration: '25 分鐘', walk: '步行 8 分鐘至火車站' }
+          },
+          {
+            id: 'd9_e2', time: '12:19', type: 'hotel', title: '搭乘瑞士國鐵前往無車環保山城「策馬特」',
+            stay: '3.5 小時', mustGo: false,
+            desc: '路線：Grindelwald → Interlaken Ost → Spiez → Visp（轉乘 MGB 紅白齒軌列車）→ Zermatt。策馬特全鎮禁止燃油車，空氣極度清新！',
+            mapQuery: 'Zermatt Bahnhof',
+            transitNext: { mode: '🚶 徒步入住', route: '沿班霍夫大道步行至飯店', from: 'Zermatt Bahnhof', to: '策馬特飯店', duration: '4 分鐘', walk: '飯店亦可預約電動接駁車' }
+          },
+          {
+            id: 'd9_e3', time: '18:00', type: 'food', title: '晚餐：策馬特老街瓦萊州黑面羊料理或暖心火鍋',
+            stay: '1.5 小時', mustGo: true,
+            desc: '【示範推薦】Restaurant Schäferstube（招牌烤羊排與起司鍋）或 Saycheese!，預算約 CHF 38–50/人，策馬特熱門餐廳強烈建議提前 2 週預約。',
+            mapQuery: 'Restaurant Schäferstube Zermatt'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd9_r1', time: '09:30', type: 'spot', title: '暴風雪備案：提早出發前往策馬特＋參觀馬特洪峰博物館',
+            stay: '2 小時', mustGo: false,
+            desc: '若上午風雪大取消 First，直接搭火車提前抵達策馬特，參觀地下圓頂設計的 Matterhorn Museum - Zermatlantis 了解 1865 年首登歷史。',
+            mapQuery: 'Matterhorn Museum Zermatlantis'
+          }
+        ]
+      },
+      {
+        day: 10,
+        dateStr: '2027/02/05',
+        shortDate: '2/5',
+        weekday: '五',
+        lunar: '農曆廿九（除夕）',
+        isHoliday: true,
+        title: '除夕夜在阿爾卑斯！高納葛拉特 (Gornergrat) 3,089m 看馬特洪峰',
+        region: '🇨🇭 瑞士・策馬特 Zermatt（農曆除夕）',
+        weather: { icon: '☀️', temp: '-11°C ~ -3°C', rain: '15%', outfit: '除夕登高賞峰！山頂陽光刺眼務必戴太陽眼鏡，穿最保暖羽絨衣。' },
+        hotel: { name: '策馬特無車小鎮車站周邊飯店（續住第2晚）', address: 'Bahnhofstrasse, 3920 Zermatt, Switzerland 【空白】', station: 'Zermatt Bahnhof 步行 4 分鐘', mapQuery: 'Zermatt Bahnhof' },
+        diagram: {
+          amArrow: '策馬特 Gornergrat 車站 → 百年齒軌火車登頂 3,089m（坐右側看馬特洪峰，33m）',
+          pmArrow: '3100 觀景台午餐 → 利菲爾湖雪地步道 → 返回策馬特老街除夕團圓大餐',
+          distance: '19 km',
+          duration: '齒軌火車 1h 10m + 山上 3.5h',
+          altitude: '3,089 m（高納葛拉特）'
+        },
+        events: [
+          {
+            id: 'd10_e1', time: '08:48', type: 'spot', title: '高納葛拉特 (Gornergrat) 齒軌列車＆馬特洪峰全景',
+            stay: '3.5 小時', mustGo: true,
+            desc: '搭乘歐洲最高露天齒軌火車（上山務必坐「右側」窗邊！），直達 3,089m 觀景台，零死角欣賞「山中之王」馬特洪峰與瑞士最高峰杜富爾峰、戈爾內冰河。',
+            mapQuery: 'Gornergrat Bahn Zermatt',
+            transitNext: { mode: '🚶 觀景台內步行', route: '前往全球最高飯店 3100 Kulmhotel', from: '高納葛拉特觀景台', to: '3100 餐廳', duration: '3 分鐘', walk: '雪地緩坡步行' }
+          },
+          {
+            id: 'd10_e2', time: '12:15', type: 'food', title: '午餐：歐洲最高飯店 3100 Kulmhotel 景觀餐廳',
+            stay: '1.5 小時', mustGo: false,
+            desc: '【示範推薦】邊看馬特洪峰邊享用瑞士薯餅、香腸與熱紅酒，預算約 CHF 30–40/人，自由入座。',
+            mapQuery: '3100 Kulmhotel Gornergrat',
+            transitNext: { mode: '🚆 齒軌火車下山', route: 'Gornergrat → Zermatt GGB', from: '3,089m 山頂站', to: '策馬特小鎮', duration: '33 分鐘', walk: '步行 5 分鐘至教堂橋' }
+          },
+          {
+            id: 'd10_e3', time: '15:30', type: 'spot', title: '策馬特教堂橋 (Kirchbrücke) 黃金日落＆蘑菇屋老街',
+            stay: '1.5 小時', mustGo: true,
+            desc: '經典明信片拍攝機位！站在教堂橋上拍攝馬特洪峰與木屋群，並探訪百年防鼠「蘑菇屋 (Hinterdorfstrasse)」。',
+            mapQuery: 'Kirchbrücke Zermatt',
+            transitNext: { mode: '🚶 徒步前往', route: '沿班霍夫大道步行', from: '教堂橋', to: '除夕團圓餐廳', duration: '6 分鐘 (450m)', walk: '全程步行' }
+          },
+          {
+            id: 'd10_e4', time: '18:30', type: 'food', title: '除夕團圓晚餐：策馬特豪華牛排／起司火鍋大餐',
+            stay: '2 小時', mustGo: true,
+            desc: '【示範推薦】慶祝農曆除夕！推薦 Restaurant Whymper-Stube 或 Du Pont（1858年策馬特最老餐廳），預算約 CHF 45–60/人，務必提前預約！',
+            mapQuery: 'Restaurant Whymper-Stube Zermatt'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd10_r1', time: '10:00', type: 'spot', title: '暴風雪備案：馬特洪峰博物館＋Zermatt 精品街逛街',
+            stay: '3 小時', mustGo: false,
+            desc: '若大雪能見度為零，改逛班霍夫大道户外用品旗艦店（Mammut、The North Face 瑞士限定款）與咖啡廳下午茶。',
+            mapQuery: 'Bahnhofstrasse Zermatt'
+          }
+        ]
+      },
+      {
+        day: 11,
+        dateStr: '2027/02/06',
+        shortDate: '2/6',
+        weekday: '六',
+        lunar: '正月初一（春節）',
+        isHoliday: true,
+        title: '大年初一賀新年！馬特洪峰冰川天堂 (3,883m) 歐洲最高纜車站',
+        region: '🇨🇭 瑞士・策馬特 Zermatt（大年初一）',
+        weather: { icon: '❄️', temp: '-16°C ~ -9°C', rain: '20%', outfit: '全趟行程最高海拔（3,883m）！防風雪衣、手套、毛帽全副武裝。' },
+        hotel: { name: '策馬特無車小鎮車站周邊飯店（續住第3晚）', address: 'Bahnhofstrasse, 3920 Zermatt, Switzerland 【空白】', station: 'Zermatt Bahnhof 步行 4 分鐘', mapQuery: 'Zermatt Bahnhof' },
+        diagram: {
+          amArrow: '策馬特南端纜車站 → 三段高空纜車直上 3,883m 冰川天堂（約 45m）',
+          pmArrow: '冰川天堂觀景台＆冰宮 → 下山策馬特自由逛街採買新春伴手禮',
+          distance: '22 km',
+          duration: '纜車來回 1.5h + 山上 2.5h',
+          altitude: '3,883 m（歐洲最高纜車站）'
+        },
+        events: [
+          {
+            id: 'd11_e1', time: '09:00', type: 'spot', title: '馬特洪峰冰川天堂 (Matterhorn Glacier Paradise 3,883m)',
+            stay: '3.5 小時', mustGo: true,
+            desc: '大年初一登高！搭乘奢華三索水晶纜車直達歐洲最高纜車站 3,883 公尺，從另一側近距離仰望馬特洪峰「金字塔尖頂」，眺望瑞士、義大利、法國三國 38 座四千公尺雪峰。',
+            mapQuery: 'Matterhorn Glacier Paradise',
+            transitNext: { mode: '🚡 纜車下山', route: 'Klein Matterhorn → Furi → Zermatt', from: '冰川天堂站', to: '策馬特纜車站', duration: '45 分鐘', walk: '步行 10 分鐘回老街' }
+          },
+          {
+            id: 'd11_e2', time: '13:15', type: 'food', title: '午餐：策馬特人氣烤雞或熱湯麵簡餐',
+            stay: '1.5 小時', mustGo: false,
+            desc: '【示範推薦】北風餐廳 (North Wall Bar) 手工披薩或 Fuchs 烘培坊現烤三明治與熱可可，預算約 CHF 22–32/人。',
+            mapQuery: 'Fuchs Bakery Zermatt',
+            transitNext: { mode: '🚶 徒步逛街', route: '班霍夫大道精品區', from: '老街中心', to: '策馬特商圈', duration: '5 分鐘', walk: '全程步行' }
+          },
+          {
+            id: 'd11_e3', time: '15:00', type: 'shop', title: '策馬特老街新春採買（Läderach 巧克力 / 瑞士刀 / 紀念品）',
+            stay: '2 小時', mustGo: false,
+            desc: '採買馬特洪峰造型巧克力、瑞士軍刀與明信片，傍晚回飯店整理明日搭乘冰河列車的行李。',
+            mapQuery: 'Läderach Zermatt',
+            transitNext: { mode: '🚶 徒步前往', route: '老街餐廳區', from: '商圈', to: '晚餐餐廳', duration: '5 分鐘', walk: '全程步行' }
+          },
+          {
+            id: 'd11_e4', time: '18:30', type: 'food', title: '晚餐：大年初一新春晚餐（義式料理或瑞士傳統菜）',
+            stay: '1.5 小時', mustGo: false,
+            desc: '【示範推薦】Pizzeria Ristorante Molino 義式燉飯與窯烤披薩，適合六人分食，預算約 CHF 30–40/人。',
+            mapQuery: 'Ristorante Molino Zermatt'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd11_r1', time: '10:30', type: 'spot', title: '暴風雪備案：酒店 SPA 泡湯與瑞士巧克力下午茶',
+            stay: '3 小時', mustGo: false,
+            desc: '若高海拔強風纜車停駛，安排慢活享受瑞士精品咖啡館熱巧克力與飯店溫水泳池設施。',
+            mapQuery: 'Zermatt'
+          }
+        ]
+      },
+      {
+        day: 12,
+        dateStr: '2027/02/07',
+        shortDate: '2/7',
+        weekday: '日',
+        lunar: '正月初二',
+        isHoliday: true,
+        title: '世界最慢快車：冰河列車 (Glacier Express) 8小時全線 → 聖莫里茲',
+        region: '🇨🇭 瑞士・策馬特 → 聖莫里茲（正月初二）',
+        weather: { icon: '❄️', temp: '-10°C ~ -2°C', rain: '20%', outfit: '全天搭乘暖氣景觀列車！車廂內溫暖（約 22°C），建議穿薄長袖＋好穿脫外套。' },
+        hotel: { name: '聖莫里茲湖畔 / 車站周邊飯店 【空白：待填飯店名】', address: 'Via Serlas, 7500 St. Moritz, Switzerland 【空白】', station: 'St. Moritz Bahnhof 步行 5 分鐘', mapQuery: 'St. Moritz Bahnhof' },
+        diagram: {
+          amArrow: '08:52 策馬特發車 → 隆河谷地 → 翻越 2,033m 上阿爾卑斯山口（約 4h）',
+          pmArrow: '萊茵河大峽谷 → 蘭德瓦瑟高架橋 → 16:37 抵達聖莫里茲（共 7h 45m）',
+          distance: '291 km',
+          duration: '冰河列車全程 7h 45m',
+          altitude: '2,033 m（上阿爾卑斯山口）'
+        },
+        events: [
+          {
+            id: 'd12_e1', time: '08:52', type: 'spot', title: '搭乘冰河列車 (Glacier Express) 全景頭等/二等艙全線',
+            stay: '7 小時 45 分', mustGo: true,
+            desc: '瑞士國寶級景觀列車！穿越 291 座橋樑與 91 座隧道，經過海拔 2,033 公尺的上阿爾卑斯山口、瑞士大峽谷，以及世界遺產「蘭德瓦瑟高架橋 (Landwasser Viaduct)」大轉彎！',
+            mapQuery: 'Landwasser Viaduct',
+            transitNext: { mode: '🍽️ 車上餐飲服務', route: '冰河列車座位上享用現做三道式午餐', from: '座位上', to: '車廂餐車服務', duration: '行進間用餐', walk: '無需下車' }
+          },
+          {
+            id: 'd12_e2', time: '12:30', type: 'food', title: '午餐：冰河列車車上三道式現做午餐（或自備餐盒）',
+            stay: '1 小時', mustGo: false,
+            desc: '【示範推薦】訂位時可加購列車現做三道式午餐（約 CHF 49/人，體驗傾倒式紅酒杯絕技！）或自備輕食上車。',
+            mapQuery: 'Glacier Express',
+            transitNext: { mode: '🚆 續行景觀段', route: 'Chur 庫爾 → 蘭德瓦瑟橋 → St. Moritz', from: '庫爾', to: '聖莫里茲', duration: '2 小時', walk: '16:37 抵達聖莫里茲車站' }
+          },
+          {
+            id: 'd12_e3', time: '17:00', type: 'spot', title: '貴族度假勝地聖莫里茲湖畔 (Lake St. Moritz) 黃昏雪景',
+            stay: '1 小時', mustGo: false,
+            desc: '抵達兩屆冬季奧運舉辦地聖莫里茲，欣賞結冰湖面與阿爾卑斯璀璨夜色。',
+            mapQuery: 'Lake St. Moritz',
+            transitNext: { mode: '🚶 徒步前往', route: '往老城中心餐廳', from: '聖莫里茲湖畔', to: '晚餐餐廳', duration: '8 分鐘', walk: '注意路面結冰防滑' }
+          },
+          {
+            id: 'd12_e4', time: '18:30', type: 'food', title: '晚餐：恩加丁地區傳統蕎麥麵與起司料理',
+            stay: '1.5 小時', mustGo: false,
+            desc: '【示範推薦】Restaurant Veltlinerkeller 或 Hauser Restaurant，品嚐當地招牌 Pizzoccheri 蕎麥寬麵與核桃派，預算約 CHF 35–48/人。',
+            mapQuery: 'Hauser Hotel St. Moritz'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd12_r1', time: '08:52', type: 'spot', title: '風雪無阻：冰河列車擁有 270 度抗結霜全景玻璃窗',
+            stay: '7 小時 45 分', mustGo: true,
+            desc: '冰河列車為全天候運行之主力鐵路，即便窗外大雪紛飛，車廂內暖氣舒適，宛如移動的頭等艙雪景電影院！',
+            mapQuery: 'St. Moritz Bahnhof'
+          }
+        ]
+      },
+      {
+        day: 13,
+        dateStr: '2027/02/08',
+        shortDate: '2/8',
+        weekday: '一',
+        lunar: '正月初三',
+        isHoliday: true,
+        title: '聖莫里茲雪原漫步・伯連納線經典路線 → 跨境進入義大利米蘭',
+        region: '🇨🇭 瑞士聖莫里茲 → 🇮🇹 義大利米蘭（正月初三）',
+        weather: { icon: '☀️', temp: '-8°C ~ 6°C', rain: '15%', outfit: '早晚零下但中午抵達米蘭氣溫回升，洋蔥式穿法最合適！' },
+        hotel: { name: '米蘭中央車站 / 大教堂周邊飯店 【空白：待填飯店名】', address: 'Piazza Duca d\'Aosta, 20124 Milano MI, Italy 【空白】', station: 'Milano Centrale 步行 4 分鐘', mapQuery: 'Milano Centrale' },
+        diagram: {
+          amArrow: '聖莫里茲 → 世界遺產伯連納列車翻越 2,253m 冰河山口 → 360度大迴旋高架橋 → 蒂拉諾 (2h 20m)',
+          pmArrow: '蒂拉諾邊境蓋瑞士退稅章 → 義鐵 Trenord 直達米蘭中央車站（2h 30m）',
+          distance: '215 km',
+          duration: '景觀火車 2h 20m + 義鐵 2h 30m',
+          altitude: '2,253 m（伯連納山口）→ 122 m（米蘭）'
+        },
+        events: [
+          {
+            id: 'd13_e1', time: '09:17', type: 'spot', title: '世界遺產「伯連納列車 (Bernina Express)」冰河到棕櫚樹',
+            stay: '2 小時 20 分', mustGo: true,
+            desc: '從瑞士冰雪世界一路俯衝 2,000 公尺至義大利陽光小鎮！必看 Morteratsch 冰河、白色湖泊 Lago Bianco，以及著名的「布魯西奧 360 度螺旋石拱橋」。',
+            mapQuery: 'Brusio Spiral Viaduct',
+            transitNext: { mode: '🛂 邊境海關提醒', route: 'Tirano 車站內辦理瑞士退稅單海關蓋章！', from: 'RhB 瑞士站', to: 'Trenord 義大利站', duration: '步行 2 分鐘', walk: '兩站就在隔壁廣場' }
+          },
+          {
+            id: 'd13_e2', time: '12:00', type: 'food', title: '午餐：義瑞邊境小鎮蒂拉諾 (Tirano) 道地義式手工麵',
+            stay: '1.5 小時', mustGo: false,
+            desc: '【示範推薦】物價瞬間親民一半！推薦 Merizzi 或車站旁義式餐館，享用松露義大利麵與提拉米蘇，預算約 €16–22/人。',
+            mapQuery: 'Tirano Railway Station',
+            transitNext: { mode: '🚆 義大利國鐵 Trenord', route: 'Tirano → 科莫湖東岸 → Milano Centrale', from: 'Tirano (義大利)', to: '米蘭中央車站', duration: '2 小時 30 分', walk: '步行 4 分鐘至米蘭飯店' }
+          },
+          {
+            id: 'd13_e3', time: '17:30', type: 'spot', title: '米蘭中央車站 (Milano Centrale) 宏偉新古典建築巡禮',
+            stay: '1 小時', mustGo: false,
+            desc: '欣賞歐洲最具藝術氣息的火車站穹頂，辦理飯店入住並稍作休息（提醒：米蘭人潮多，六人互相照應隨身背包）。',
+            mapQuery: 'Milano Centrale',
+            transitNext: { mode: '🚇 米蘭地鐵 M3 黃線', route: 'Centrale FS → Duomo 站', from: '中央車站', to: '米蘭大教堂站', duration: '8 分鐘', walk: '出站即達大教堂廣場' }
+          },
+          {
+            id: 'd13_e4', time: '19:00', type: 'food', title: '晚餐：米蘭大教堂周邊正宗拿坡里窯烤披薩與燉飯',
+            stay: '1.5 小時', mustGo: true,
+            desc: '【示範推薦】Gino Sorbillo Lievito Madre（排隊名店）或 Fresco & Cimmino，必吃瑪格麗特披薩與米蘭番紅花燉飯，預算約 €20–28/人。',
+            mapQuery: 'Gino Sorbillo Duomo Milan'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd13_r1', time: '09:17', type: 'spot', title: '風雪無阻：伯連納列車景觀車廂直達米蘭',
+            stay: '5 小時', mustGo: true,
+            desc: '全程皆為火車移動，抵達米蘭後可於全玻璃有頂的「艾曼紐二世迴廊」遮雨逛街用餐。',
+            mapQuery: 'Galleria Vittorio Emanuele II'
+          }
+        ]
+      },
+      {
+        day: 14,
+        dateStr: '2027/02/09',
+        shortDate: '2/9',
+        weekday: '二',
+        lunar: '正月初四',
+        isHoliday: true,
+        title: '時尚之都：米蘭大教堂登頂・艾曼紐二世迴廊・斯卡拉歌劇院',
+        region: '🇮🇹 義大利・米蘭 Milano（正月初四）',
+        weather: { icon: '☀️', temp: '2°C ~ 10°C', rain: '15%', outfit: '米蘭氣溫明顯回暖！穿輕便保暖大衣或羽絨背心搭配好走的休閒鞋即可。' },
+        hotel: { name: '米蘭中央車站 / 大教堂周邊飯店（續住第2晚）', address: 'Piazza Duca d\'Aosta, 20124 Milano MI, Italy 【空白】', station: 'Milano Centrale 步行 4 分鐘', mapQuery: 'Milano Centrale' },
+        diagram: {
+          amArrow: '飯店 → 地鐵 M3 至 Duomo → 米蘭大教堂內部與電梯登頂（約 3h）',
+          pmArrow: '艾曼紐二世迴廊 → 斯卡拉廣場 → 布雷拉藝術區與精品大道購物',
+          distance: '9 km',
+          duration: '地鐵 20m + 市區步行 4h',
+          altitude: '122 m'
+        },
+        events: [
+          {
+            id: 'd14_e1', time: '09:30', type: 'spot', title: '米蘭大教堂 (Duomo di Milano) 哥德式尖塔電梯登頂',
+            stay: '2.5 小時', mustGo: true,
+            desc: '世界第二大天主教堂！強烈建議購買「電梯登頂套票 (Duomo Pass Lift)」，近距離穿梭在 135 座大理石哥德式尖塔之間，俯瞰米蘭全景（需提前官網預約時段）。',
+            mapQuery: 'Duomo di Milano',
+            transitNext: { mode: '🚶 徒步穿過', route: '大教堂北側即是迴廊入口', from: '米蘭大教堂', to: '艾曼紐二世迴廊', duration: '2 分鐘', walk: '全程步行' }
+          },
+          {
+            id: 'd14_e2', time: '12:15', type: 'food', title: '午餐：Spontini 百年厚切起司披薩或迴廊百年咖啡館',
+            stay: '1.5 小時', mustGo: true,
+            desc: '【示範推薦】Spontini Duomo 超厚牽絲瑪格麗特披薩（約 €10/人，CP值極高！）或 Savini 享受優雅義式午餐（約 €35/人）。',
+            mapQuery: 'Pizzeria Spontini Duomo Milan',
+            transitNext: { mode: '🚶 徒步漫遊', route: '穿過迴廊向北步行', from: '艾曼紐二世迴廊', to: '斯卡拉歌劇院', duration: '5 分鐘 (350m)', walk: '別忘了踩迴廊地板公牛轉三圈祈福！' }
+          },
+          {
+            id: 'd14_e3', time: '14:30', type: 'shop', title: '蒙特拿破崙大街 (Via Montenapoleone) & 文藝復興百貨',
+            stay: '3 小時', mustGo: false,
+            desc: '世界四大時尚精品街！文藝復興百貨 (La Rinascente) 頂樓有超棒的大教堂視角咖啡廳，且樓下設有退稅服務處（單筆滿 €70.01 可退稅）。',
+            mapQuery: 'La Rinascente Milano Duomo',
+            transitNext: { mode: '🚶 徒步前往', route: '往布雷拉藝術區方向', from: '文藝復興百貨', to: '布雷拉區餐廳', duration: '12 分鐘 (900m)', walk: '全程步行' }
+          },
+          {
+            id: 'd14_e4', time: '18:30', type: 'food', title: '晚餐：布雷拉藝術區 (Brera) 傳統米蘭燉牛膝',
+            stay: '1.5 小時', mustGo: true,
+            desc: '【示範推薦】Osteria di Brera 或 Nabucco，必點米蘭名菜「番紅花燉飯配燉牛膝 (Ossobuco alla Milanese)」，預算約 €32–42/人，建議訂位。',
+            mapQuery: 'Brera District Milan'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd14_r1', time: '10:00', type: 'spot', title: '雨備方案：艾曼紐二世迴廊＋文藝復興百貨＋恩寵聖母教堂《最後的晚餐》',
+            stay: '4 小時', mustGo: true,
+            desc: '迴廊與百貨公司全有玻璃天頂遮雨，若提前 3 個月搶到票可前往參觀達文西真跡《最後的晚餐》(Cenacolo Vinciano)。',
+            mapQuery: 'Santa Maria delle Grazie Milan'
+          }
+        ]
+      },
+      {
+        day: 15,
+        dateStr: '2027/02/10',
+        shortDate: '2/10',
+        weekday: '三',
+        lunar: '正月初五',
+        isHoliday: false,
+        title: '義式湖光山色一日遊：科莫湖 (Lake Como) 貝拉焦小鎮',
+        region: '🇮🇹 義大利・科莫湖 Lake Como（正月初五）',
+        weather: { icon: '⛅', temp: '3°C ~ 11°C', rain: '20%', outfit: '湖區微風略涼，建議穿保暖風衣或輕羽絨外套搭配圍巾。' },
+        hotel: { name: '米蘭中央車站 / 大教堂周邊飯店（續住第3晚）', address: 'Piazza Duca d\'Aosta, 20124 Milano MI, Italy 【空白】', station: 'Milano Centrale 步行 4 分鐘', mapQuery: 'Milano Centrale' },
+        diagram: {
+          amArrow: '米蘭中央車站 → 義鐵至 Varenna-Esino（1h 02m）→ 渡輪至貝拉焦 Bellagio（15m）',
+          pmArrow: '貝拉焦珍珠小鎮午餐漫步 → 渡輪/巴士返回 Como → 搭火車回米蘭（1h）',
+          distance: '135 km',
+          duration: '火車 2h + 渡輪 30m + 漫步 3h',
+          altitude: '198 m（科莫湖面）'
+        },
+        events: [
+          {
+            id: 'd15_e1', time: '08:20', type: 'spot', title: '科莫湖 (Lake Como) 瓦倫納＆「科莫湖珍珠」貝拉焦 (Bellagio)',
+            stay: '4.5 小時', mustGo: true,
+            desc: '從米蘭搭火車 1 小時直達湖畔小鎮 Varenna，轉乘渡輪僅 15 分鐘抵達三叉湖交匯處的 Bellagio，漫步階梯石板巷弄與絕美湖畔花園。',
+            mapQuery: 'Bellagio Lake Como',
+            transitNext: { mode: '🚶 徒步前往', route: '貝拉焦湖畔餐廳區', from: 'Bellagio 渡輪碼頭', to: '湖景餐廳', duration: '5 分鐘', walk: '全程步行' }
+          },
+          {
+            id: 'd15_e2', time: '12:30', type: 'food', title: '午餐：貝拉焦湖畔餐廳義式海鮮麵與提拉米蘇',
+            stay: '1.5 小時', mustGo: false,
+            desc: '【示範推薦】Ristorante Bilacus 或湖畔餐館，品嚐科莫湖鮮魚料理與手工寬麵，預算約 €25–35/人。',
+            mapQuery: 'Ristorante Bilacus Bellagio',
+            transitNext: { mode: '⛴️ 渡輪 + 🚆 火車', route: 'Bellagio 渡輪回 Varenna → 義鐵返回 Milano Centrale', from: 'Bellagio', to: '米蘭中央車站', duration: '1 小時 35 分', walk: '返回米蘭市區' }
+          },
+          {
+            id: 'd15_e3', time: '16:30', type: 'spot', title: '米蘭納維利運河區 (Navigli) 黃昏散步與開胃酒文化',
+            stay: '2 小時', mustGo: false,
+            desc: '搭地鐵 M2 綠線至 Porta Genova 站，體驗米蘭年輕人最愛的運河夕陽與「Aperitivo 點飲料送自助小點」文化！',
+            mapQuery: 'Navigli District Milan'
+          },
+          {
+            id: 'd15_e4', time: '19:00', type: 'food', title: '晚餐：運河畔義式餐酒館（手工義大利麵與牛排）',
+            stay: '1.5 小時', mustGo: false,
+            desc: '【示範推薦】El Brellin 或運河沿岸餐館，享受浪漫水岸夜晚，預算約 €28–38/人。',
+            mapQuery: 'El Brellin Milan'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd15_r1', time: '10:00', type: 'spot', title: '雨備方案：斯福爾扎古堡 (Castello Sforzesco) 博物館群與布雷拉畫廊',
+            stay: '4 小時', mustGo: true,
+            desc: '若遇大雨取消科莫湖船班，改參觀米蘭文藝復興時期宏偉紅磚古堡（館藏米開朗基羅最後雕塑《隆達尼尼聖殤》）與布雷拉美術館。',
+            mapQuery: 'Castello Sforzesco Milan'
+          }
+        ]
+      },
+      {
+        day: 16,
+        dateStr: '2027/02/11',
+        shortDate: '2/11',
+        weekday: '四',
+        lunar: '正月初六',
+        isHoliday: false,
+        title: '中世紀雙塔古城與美食之都：波隆那 (Bologna) 一日輕旅行',
+        region: '🇮🇹 義大利・波隆那 Bologna（正月初六）',
+        weather: { icon: '☀️', temp: '3°C ~ 10°C', rain: '15%', outfit: '波隆那全城擁有超過 40 公里世界遺產拱廊，晴雨皆宜！' },
+        hotel: { name: '米蘭中央車站 / 大教堂周邊飯店（續住第4晚）', address: 'Piazza Duca d\'Aosta, 20124 Milano MI, Italy 【空白】', station: 'Milano Centrale 步行 4 分鐘', mapQuery: 'Milano Centrale' },
+        diagram: {
+          amArrow: '米蘭中央車站 → 義鐵高鐵 Frecciarossa 直達波隆那（僅 1h 05m）→ 馬喬雷廣場＆雙塔',
+          pmArrow: '波隆那肉醬寬麵午餐 → 世界最古老大學解剖教室 → 高鐵返回米蘭（1h 05m）',
+          distance: '430 km（高鐵來回）',
+          duration: '高鐵來回 2h 10m + 步行 3.5h',
+          altitude: '54 m'
+        },
+        events: [
+          {
+            id: 'd16_e1', time: '09:00', type: 'spot', title: '搭乘義鐵高鐵前往美食之都波隆那 (Bologna)＆雙塔廣場',
+            stay: '3 小時', mustGo: true,
+            desc: '高鐵僅需 1 小時即可抵達紅磚拱廊之城！參觀馬喬雷廣場 (Piazza Maggiore)、海神噴泉與地標雙塔（Torri degli Asinelli e Garisenda）。',
+            mapQuery: 'Piazza Maggiore Bologna',
+            transitNext: { mode: '🚶 拱廊徒步', route: '沿 Quadrilatero 美食老街步行', from: '雙塔廣場', to: '老城美食街', duration: '4 分鐘', walk: '全程有頂拱廊步行' }
+          },
+          {
+            id: 'd16_e2', time: '12:30', type: 'food', title: '午餐：世界最道地「波隆那肉醬手工寬麵 (Tagliatelle al Ragù)」',
+            stay: '1.5 小時', mustGo: true,
+            desc: '【示範推薦】Trattoria Anna Maria 或 Osteria dell\'Orsa，必吃正統波隆那肉醬寬麵與義大利餃 (Tortellini in Brodo)，預算約 €20–28/人，建議訂位。',
+            mapQuery: 'Osteria dell Orsa Bologna',
+            transitNext: { mode: '🚶 拱廊徒步', route: '前往阿奇吉納西歐宮', from: '老城美食街', to: '波隆那大學解剖教室', duration: '8 分鐘 (600m)', walk: '全程拱廊步行' }
+          },
+          {
+            id: 'd16_e3', time: '14:30', type: 'spot', title: '波隆那大學舊校舍 (Archiginnasio) 木造解剖教室',
+            stay: '1.5 小時', mustGo: true,
+            desc: '創立於 1088 年的西方世界最古老大學！參觀貼滿數千個學生家族徽章的華麗迴廊與全雲杉木雕刻的古代解剖階梯教室。',
+            mapQuery: 'Archiginnasio of Bologna',
+            transitNext: { mode: '🚶 徒步 + 🚄 高鐵', route: '步行 18 分至 Bologna Centrale → 高鐵返回米蘭', from: '波隆那舊校舍', to: '米蘭中央車站', duration: '1 小時 30 分', walk: '沿獨立大道拱廊步行回車站' }
+          },
+          {
+            id: 'd16_e4', time: '18:30', type: 'food', title: '晚餐：米蘭中央車站美食廣場 Mercato Centrale 自由選食',
+            stay: '1.5 小時', mustGo: false,
+            desc: '【示範推薦】位於米蘭中央車站側翼的大型高質感美食市集！六人可各自點選松露漢堡、現切生火腿、義式冰淇淋與精釀啤酒，預算約 €18–25/人。',
+            mapQuery: 'Mercato Centrale Milano'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd16_r1', time: '09:00', type: 'spot', title: '天然雨備城市：波隆那 40 公里世界遺產紅磚拱廊',
+            stay: '6 小時', mustGo: true,
+            desc: '波隆那全城街道皆有寬敞有頂拱廊，即使下雨完全不用撐傘就能逛遍所有古蹟與餐廳！',
+            mapQuery: 'Porticoes of Bologna'
+          }
+        ]
+      },
+      {
+        day: 17,
+        dateStr: '2027/02/12',
+        shortDate: '2/12',
+        weekday: '五',
+        lunar: '正月初七',
+        isHoliday: false,
+        title: '名牌折扣血拼日：Serravalle Designer Outlet 歐洲最大暢貨中心',
+        region: '🇮🇹 義大利・Serravalle Outlet（正月初七）',
+        weather: { icon: '⛅', temp: '2°C ~ 9°C', rain: '20%', outfit: '逛街步行整天，務必穿最舒適的運動鞋並帶一個空登機箱或大購物袋！' },
+        hotel: { name: '米蘭中央車站 / 大教堂周邊飯店（續住第5晚）', address: 'Piazza Duca d\'Aosta, 20124 Milano MI, Italy 【空白】', station: 'Milano Centrale 步行 4 分鐘', mapQuery: 'Milano Centrale' },
+        diagram: {
+          amArrow: '米蘭市區集合點 → 搭乘 Outlet 專車直達 Serravalle（車程約 1h 15m）',
+          pmArrow: '超過 230 家精品品牌採買與辦理現場預退稅 → 17:30 專車返回米蘭（1h 15m）',
+          distance: '190 km（專車來回）',
+          duration: '專車來回 2.5h + 購物 5.5h',
+          altitude: '208 m'
+        },
+        events: [
+          {
+            id: 'd17_e1', time: '09:30', type: 'shop', title: 'Serravalle Designer Outlet 歐洲最大名牌暢貨中心',
+            stay: '6 小時', mustGo: true,
+            desc: '從米蘭中央車站附近搭乘官方接駁巴士（來回約 €22/人）直達！匯集 Gucci、Prada、Burberry、Moncler、Tod\'s 等 230+ 品牌（全年 3～7 折＋冬季折扣季折上折），中心內設有 Global Blue / Planet 退稅服務櫃檯！',
+            mapQuery: 'Serravalle Designer Outlet',
+            transitNext: { mode: '🚶 園區內步行', route: '前往園區美食街', from: '精品區', to: 'Outlet 餐廳區', duration: '3 分鐘', walk: '園區皆有遮雨廊道' }
+          },
+          {
+            id: 'd17_e2', time: '13:00', type: 'food', title: '午餐：Outlet 園區內義式餐廳或漢堡輕食',
+            stay: '1 小時', mustGo: false,
+            desc: '【示範推薦】Obicà Mozzarella Bar 或 Farinella 義式披薩，快速補充戰力繼續下午採買，預算約 €18–25/人。',
+            mapQuery: 'Serravalle Designer Outlet',
+            transitNext: { mode: '🚌 Outlet 官方接駁車', route: 'Serravalle → 返回米蘭中央車站旁', from: 'Serravalle 巴士站', to: '米蘭市區', duration: '1 小時 15 分', walk: '回飯店放戰利品' }
+          },
+          {
+            id: 'd17_e3', time: '19:30', type: 'food', title: '晚餐：米蘭飯店周邊輕鬆晚餐＋整理退稅單據',
+            stay: '1.5 小時', mustGo: false,
+            desc: '【示範推薦】Ristorante Pizzeria Sabatini（中央車站旁百年老店），餐後回飯店核對所有歐盟退稅單填寫護照號碼與信用卡號。',
+            mapQuery: 'Ristorante Pizzeria Sabatini Milano'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd17_r1', time: '10:00', type: 'shop', title: '雨備方案：Serravalle Outlet 全區連通有頂迴廊（照常逛街）',
+            stay: '6 小時', mustGo: true,
+            desc: '所有精品店門口皆有寬闊有頂走廊相連，下雨也能輕鬆逛街不被淋濕。',
+            mapQuery: 'Serravalle Designer Outlet'
+          }
+        ]
+      },
+      {
+        day: 18,
+        dateStr: '2027/02/13',
+        shortDate: '2/13',
+        weekday: '六',
+        lunar: '正月初八',
+        isHoliday: true,
+        title: '米蘭文化漫遊：垂直森林・星巴克臻選烘焙工坊・最後採買',
+        region: '🇮🇹 義大利・米蘭 Milano（正月初八）',
+        weather: { icon: '☀️', temp: '3°C ~ 11°C', rain: '15%', outfit: '輕鬆市區漫步裝扮，預留行李箱空間裝伴手禮。' },
+        hotel: { name: '米蘭中央車站 / 大教堂周邊飯店（續住第6晚）', address: 'Piazza Duca d\'Aosta, 20124 Milano MI, Italy 【空白】', station: 'Milano Centrale 步行 4 分鐘', mapQuery: 'Milano Centrale' },
+        diagram: {
+          amArrow: '飯店 → 地鐵至 Garibaldi → 垂直森林現代建築區 → 星巴克臻選烘焙工坊',
+          pmArrow: '大教堂周邊藥妝與超市伴手禮採買 → 歐洲告別大餐 → 打包行李退稅品分類',
+          distance: '10 km',
+          duration: '地鐵 20m + 步行 3.5h',
+          altitude: '122 m'
+        },
+        events: [
+          {
+            id: 'd18_e1', time: '10:00', type: 'spot', title: '米蘭現代地標「垂直森林 (Bosco Verticale)」＆蓋·奧倫蒂廣場',
+            stay: '1.5 小時', mustGo: false,
+            desc: '獲得國際高層建築獎的綠建築雙塔，陽台種滿數百棵喬木與灌木，展現現代米蘭設計美學。',
+            mapQuery: 'Bosco Verticale Milan',
+            transitNext: { mode: '🚇 地鐵 M2/M1', route: 'Garibaldi FS → Cordusio 站', from: '垂直森林區', to: '星巴克臻選工坊', duration: '12 分鐘', walk: '出站步行 2 分鐘' }
+          },
+          {
+            id: 'd18_e2', time: '11:45', type: 'food', title: '午餐：全義第一家「星巴克臻選烘焙工坊 (Starbucks Reserve Roastery)」',
+            stay: '1.5 小時', mustGo: true,
+            desc: '【示範推薦】改建自百年郵政總局宮殿！巨型青銅烘豆機搭配現烤 Princi 義式窯烤披薩與提拉米蘇咖啡，預算約 €18–25/人。',
+            mapQuery: 'Starbucks Reserve Roastery Milano',
+            transitNext: { mode: '🚶 徒步逛街', route: '步行至大教堂周邊藥妝超市', from: '星巴克工坊', to: 'Esselunga / 藥妝店', duration: '6 分鐘', walk: '全程步行' }
+          },
+          {
+            id: 'd18_e3', time: '14:00', type: 'shop', title: '義大利超市與百年藥妝最後補貨（Marvis 牙膏 / Bialetti / 松露醬）',
+            stay: '2.5 小時', mustGo: false,
+            desc: '採買義大利超市零食、咖啡粉與伴手禮；傍晚回飯店將「需辦理歐盟海關退稅的全新商品」集中裝在同一個行李箱內方便查驗！',
+            mapQuery: 'Via Torino Milan',
+            transitNext: { mode: '🚇 地鐵 M3', route: '返回中央車站周邊餐廳', from: '大教堂區', to: '告別晚餐餐廳', duration: '10 分鐘', walk: '全程步行' }
+          },
+          {
+            id: 'd18_e4', time: '18:30', type: 'food', title: '晚餐：20天德瑞義之旅慶功告別大餐（丁骨牛排或海鮮大餐）',
+            stay: '2 小時', mustGo: true,
+            desc: '【示範推薦】Ristorante Da Oscar 或 Osteria La Frame，六人舉杯慶祝順利完成 20 天雪國三國壯遊，預算約 €35–48/人！',
+            mapQuery: 'Ristorante Da Oscar Milano'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd18_r1', time: '10:30', type: 'spot', title: '雨備方案：星巴克臻選烘焙工坊＋二十世紀美術館 (Museo del Novecento)',
+            stay: '3.5 小時', mustGo: false,
+            desc: '二十世紀美術館位於大教堂廣場旁，室內館藏豐富且能從落地窗平視米蘭大教堂雕像群。',
+            mapQuery: 'Museo del Novecento Milan'
+          }
+        ]
+      },
+      {
+        day: 19,
+        dateStr: '2027/02/14',
+        shortDate: '2/14',
+        weekday: '日',
+        lunar: '正月初九（情人節）',
+        isHoliday: true,
+        title: '米蘭馬爾彭薩機場 (MXP) 退稅＆登機 → 搭機返回台北',
+        region: '🇮🇹 義大利米蘭 → 🇹🇼 台灣（機上第2晚）',
+        weather: { icon: '✈️', temp: '4°C → 機上 22°C', rain: '10%', outfit: '長途返程飛行，建議穿最舒適的棉質長褲與分層外套。' },
+        hotel: { name: '夜宿長程返程航班機上（第2晚）', address: '米蘭馬爾彭薩機場 MXP T1 → 桃園國際機場 T2', station: 'Malpensa Express 機場快線', mapQuery: 'Milan Malpensa Airport' },
+        diagram: {
+          amArrow: '07:25 米蘭中央車站 → 機場快線直達 MXP（51m）→ 歐盟海關退稅蓋章＋行李托運',
+          pmArrow: '11:15 班機起飛返回台北（飛行 12 小時 45 分）',
+          distance: '9,590 km（航程）',
+          duration: '機場快線 51m + 飛行 12h 45m',
+          altitude: '機艙氣壓海拔 2,400m'
+        },
+        events: [
+          {
+            id: 'd19_e1', time: '07:25', type: 'hotel', title: '搭乘馬爾彭薩機場快線 (Malpensa Express) 前往機場',
+            stay: '1 小時', mustGo: false,
+            desc: '為預留充足退稅時間，建議起飛前 3.5 小時抵達機場。從 Milano Centrale 搭機場快線直達 Terminal 1（約 51 分鐘，€13/人）。',
+            mapQuery: 'Milan Malpensa Airport',
+            transitNext: { mode: '🛂 機場退稅與報到', route: '前往 T1 12號櫃檯附近海關退稅區', from: '機場車站', to: '海關與航空公司櫃檯', duration: '步行 5 分鐘', walk: '先找海關蓋章再托運行李！' }
+          },
+          {
+            id: 'd19_e2', time: '08:30', type: 'shop', title: '米蘭 MXP 機場歐盟退稅海關蓋章＋免稅店最後衝刺',
+            stay: '2 小時', mustGo: true,
+            desc: '義大利本地購買且使用 Global Blue/Planet 退稅單通常可直接至退稅櫃檯電子驗證；德國/瑞士紙本退稅單需排海關人工蓋章，完成後再至航空公司托運行李。',
+            mapQuery: 'Milan Malpensa Airport',
+            transitNext: { mode: '✈️ 返程國際航班', route: 'MXP 米蘭 → TPE 台北桃園', from: '米蘭機場', to: '桃園機場', duration: '12 小時 45 分', walk: '跨夜飛行返回溫暖的家' }
+          },
+          {
+            id: 'd19_e3', time: '11:15', type: 'hotel', title: '搭乘直飛航班返回台北桃園國際機場',
+            stay: '跨夜飛行', mustGo: false,
+            desc: '示範航班時間（請依實際訂票調整）。手錶調回台灣時間（快義大利 7 小時），機上好好睡一覺。',
+            mapQuery: 'Taoyuan International Airport'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd19_r1', time: '07:25', type: 'hotel', title: '全室內機場快線與機場航廈（無天候影響）',
+            stay: '3.5 小時', mustGo: false,
+            desc: '全程室內交通與機場動線，安心辦理退稅與登機手續。',
+            mapQuery: 'Milan Malpensa Airport'
+          }
+        ]
+      },
+      {
+        day: 20,
+        dateStr: '2027/02/15',
+        shortDate: '2/15',
+        weekday: '一',
+        lunar: '正月初十',
+        isHoliday: false,
+        title: '平安抵達台北桃園國際機場 → 圓滿賦歸！',
+        region: '🇹🇼 台灣・桃園（正月初十）',
+        weather: { icon: '🌤️', temp: '15°C ~ 20°C', rain: '25%', outfit: '台灣氣溫比歐洲溫暖許多，下機前可先脫掉最外層厚雪衣。' },
+        hotel: { name: '溫暖的家（20天19夜圓滿達成！）', address: '台灣・各自溫暖的家', station: '桃園機場捷運 / 高鐵 / 接機專車', mapQuery: 'Taoyuan International Airport' },
+        diagram: {
+          amArrow: '07:00 抵達桃園國際機場 → 入境通關提領六件大行李 → 搭乘機捷/接駁返家',
+          pmArrow: '整理20天雪國美照與六人記帳明細結算',
+          distance: '50 km（返家車程）',
+          duration: '入境與返家約 2h',
+          altitude: '海平面'
+        },
+        events: [
+          {
+            id: 'd20_e1', time: '07:00', type: 'hotel', title: '平安降落台北桃園國際機場 & 提領行李',
+            stay: '1 小時', mustGo: false,
+            desc: '歡迎回家！領完行李後六人合影留念，記得使用本網站「住宿速查」分頁一鍵複製 20 天總支出明細進行群組結算！',
+            mapQuery: 'Taoyuan International Airport'
+          }
+        ],
+        rainyEvents: [
+          {
+            id: 'd20_r1', time: '07:00', type: 'hotel', title: '機場室內連通機場捷運與高鐵接駁（無天候影響）',
+            stay: '1 小時', mustGo: false,
+            desc: '直接搭乘機場捷運或預約機場接送專車平安返家。',
+            mapQuery: 'Taoyuan International Airport'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. 暴風雪／雨天替代景點資料庫（區塊五專用）
+    // =========================================================================
+    const BLIZZARD_PLANS = [
+      {
+        region: '🇩🇪 德國慕尼黑區域',
+        spotName: '慕尼黑王宮 (Münchner Residenz) & 寶物館',
+        address: 'Residenzstraße 1, 80333 München, Germany',
+        nearestStation: '地鐵 U3/U4/U5/U6 Odeonsplatz 站步行 2 分鐘',
+        visitInfo: '建議停留 2.5–3 小時｜全室內巴伐利亞皇室宮殿與皇冠珠寶展，附免費中文語音導覽。',
+        cost: '全票 €10 / 聯票 €15（約 NT$350–530）',
+        mapQuery: 'Münchner Residenz'
+      },
+      {
+        region: '🇩🇪 德國國王湖區域',
+        spotName: '貝希特斯加登百年地下鹽礦探險 (Salzbergwerk)',
+        address: 'Bergwerkstraße 83, 83471 Berchtesgaden, Germany',
+        nearestStation: 'Berchtesgaden Hbf 搭乘 840 公車 5 分鐘至 Salzbergwerk 站',
+        visitInfo: '建議停留 2.5 小時｜地底恆溫 12°C，換穿礦工連身服搭礦車深入山腹、滑木滑梯與搭地下鹽湖船，暴風雪天最佳救星！',
+        cost: '成人 €22.50（約 NT$790，建議官網先預約時段）',
+        mapQuery: 'Salzbergwerk Berchtesgaden'
+      },
+      {
+        region: '🇨🇭 瑞士琉森區域',
+        spotName: '瑞士交通博物館 (Verkehrshaus der Schweiz) & 巧克力冒險世界',
+        address: 'Lidostrasse 5, 6006 Luzern, Switzerland',
+        nearestStation: 'Luzern Bahnhof 搭乘 6/8 號公車 10 分鐘至 Verkehrshaus 站',
+        visitInfo: '建議停留 3–4 小時｜瑞士最受歡迎室內博物館，互動式瑞士巧克力製程小火車（含免費試吃！）與歷代登山列車展示。',
+        cost: '成人 CHF 35（持半價卡或瑞士旅行通行證享優惠）',
+        mapQuery: 'Swiss Museum of Transport'
+      },
+      {
+        region: '🇨🇭 瑞士少女峰區域（格林德瓦）',
+        spotName: '格林德瓦運動中心室內泳池 SPA 或 圖恩城堡博物館',
+        address: 'Dorfstrasse 110, 3818 Grindelwald, Switzerland',
+        nearestStation: 'Grindelwald Bahnhof 步行 5 分鐘',
+        visitInfo: '建議停留 2.5 小時｜若山頂白牆停駛，可在鎮上享受 30°C 室內溫水泳池與桑拿，或搭火車下山參觀圖恩湖畔千年古堡（全室內展廳）。',
+        cost: '泳池約 CHF 13 / 圖恩城堡 CHF 10（半價卡免費）',
+        mapQuery: 'Sportzentrum Grindelwald'
+      },
+      {
+        region: '🇨🇭 瑞士策馬特區域（馬特洪峰）',
+        spotName: '馬特洪峰博物館 (Matterhorn Museum - Zermatlantis)',
+        address: 'Kirchplatz, 3920 Zermatt, Switzerland',
+        nearestStation: 'Zermatt Bahnhof 沿班霍夫大道步行 8 分鐘',
+        visitInfo: '建議停留 1.5–2 小時｜隱藏在玻璃金字塔下的地下重建村落，完整展示 1865 年人類首登馬特洪峰的真實斷裂登山繩與雪地歷史。',
+        cost: '成人 CHF 12（持半價卡免費或享折扣）',
+        mapQuery: 'Matterhorn Museum Zermatlantis'
+      },
+      {
+        region: '🇮🇹 義大利米蘭區域',
+        spotName: '斯福爾扎古堡博物館群 (Castello Sforzesco) & 艾曼紐二世迴廊',
+        address: 'Piazza Castello, 20121 Milano MI, Italy',
+        nearestStation: '地鐵 M1 Cairoli 站步行 2 分鐘',
+        visitInfo: '建議停留 3 小時｜紅磚古堡內含 7 座室內博物館（含米開朗基羅《隆達尼尼聖殤》真跡），結束後步行 8 分鐘至玻璃穹頂迴廊優雅喝咖啡。',
+        cost: '古堡庭院免費，博物館聯票 €5（約 NT$175）',
+        mapQuery: 'Castello Sforzesco Milan'
+      }
+    ];
+
+    // =========================================================================
+    // 5. 全程住宿速查資料（17晚飯店＋2晚機上，未定資訊標示【空白】）
+    // =========================================================================
+    const ACCOMMODATIONS = [
+      {
+        nights: 'Day 1（01/27 晚）｜機上第1晚',
+        city: '✈️ 台北 TPE → 慕尼黑 MUC 跨夜航班',
+        hotelName: '長程直飛航班機上座位',
+        address: '桃園國際機場 T2 → 德國慕尼黑機場',
+        station: '桃園機場捷運 A12/A13',
+        walkTime: '航廈內步行',
+        checkInOut: '起飛 23:40 → 抵達 06:30 (+1)',
+        bookingRef: '【空白：填入機票訂位代號】',
+        mapQuery: 'Munich Airport'
+      },
+      {
+        nights: 'Day 2（01/28 晚）｜共 1 晚',
+        city: '🇩🇪 德國・慕尼黑 (München)',
+        hotelName: '慕尼黑中央車站周邊飯店 【空白：待填飯店全名】',
+        address: 'Bahnhofplatz, 80335 München, Germany 【空白：待填門牌號】',
+        station: 'München Hbf 慕尼黑中央車站',
+        walkTime: '步行約 4 分鐘',
+        checkInOut: 'Check-in 15:00 ｜ Check-out 11:00',
+        bookingRef: '【空白：填入 Booking / Agoda 訂房編號】',
+        mapQuery: 'München Hauptbahnhof'
+      },
+      {
+        nights: 'Day 3（01/29 晚）｜共 1 晚',
+        city: '🇩🇪 德國・貝希特斯加登 (Berchtesgaden)',
+        hotelName: '貝希特斯加登車站周邊旅館 【空白：待填飯店全名】',
+        address: 'Bahnhofplatz, 83471 Berchtesgaden, Germany 【空白：待填門牌號】',
+        station: 'Berchtesgaden Hbf 火車站',
+        walkTime: '步行約 3 分鐘',
+        checkInOut: 'Check-in 15:00 ｜ Check-out 10:30',
+        bookingRef: '【空白：填入訂房編號】',
+        mapQuery: 'Berchtesgaden Hauptbahnhof'
+      },
+      {
+        nights: 'Day 4（01/30 晚）｜共 1 晚',
+        city: '🇩🇪 德國・富森 (Füssen)',
+        hotelName: '富森老城區飯店 【空白：待填飯店全名】',
+        address: 'Bahnhofstraße, 87629 Füssen, Germany 【空白：待填門牌號】',
+        station: 'Füssen Bahnhof 富森火車站',
+        walkTime: '步行約 3 分鐘',
+        checkInOut: 'Check-in 15:00 ｜ Check-out 11:00',
+        bookingRef: '【空白：填入訂房編號】',
+        mapQuery: 'Füssen Bahnhof'
+      },
+      {
+        nights: 'Day 5 – Day 6（01/31 – 02/01）｜連住 2 晚',
+        city: '🇨🇭 瑞士・琉森 (Luzern)',
+        hotelName: '琉森車站 / 卡貝爾橋周邊飯店 【空白：待填飯店全名】',
+        address: 'Zentralstrasse, 6003 Luzern, Switzerland 【空白：待填門牌號】',
+        station: 'Luzern Bahnhof 琉森火車站',
+        walkTime: '步行約 5 分鐘',
+        checkInOut: 'Check-in 15:00 ｜ Check-out 11:00',
+        bookingRef: '【空白：填入訂房編號】',
+        mapQuery: 'Luzern Bahnhof'
+      },
+      {
+        nights: 'Day 7 – Day 8（02/02 – 02/03）｜連住 2 晚',
+        city: '🇨🇭 瑞士・格林德瓦 (Grindelwald)',
+        hotelName: '格林德瓦車站周邊木屋飯店 【空白：待填飯店全名】',
+        address: 'Dorfstrasse, 3818 Grindelwald, Switzerland 【空白：待填門牌號】',
+        station: 'Grindelwald Bahnhof 火車站',
+        walkTime: '步行約 4 分鐘',
+        checkInOut: 'Check-in 15:00 ｜ Check-out 10:30',
+        bookingRef: '【空白：填入訂房編號】',
+        mapQuery: 'Grindelwald Bahnhof'
+      },
+      {
+        nights: 'Day 9 – Day 11（02/04 – 02/06）｜連住 3 晚',
+        city: '🇨🇭 瑞士・策馬特 (Zermatt)',
+        hotelName: '策馬特無車小鎮車站周邊飯店 【空白：待填飯店全名】',
+        address: 'Bahnhofstrasse, 3920 Zermatt, Switzerland 【空白：待填門牌號】',
+        station: 'Zermatt Bahnhof 策馬特火車站',
+        walkTime: '步行約 4 分鐘（或飯店電動車接駁）',
+        checkInOut: 'Check-in 15:00 ｜ Check-out 11:00',
+        bookingRef: '【空白：填入訂房編號】',
+        mapQuery: 'Zermatt Bahnhof'
+      },
+      {
+        nights: 'Day 12（02/07 晚）｜共 1 晚',
+        city: '🇨🇭 瑞士・聖莫里茲 (St. Moritz)',
+        hotelName: '聖莫里茲湖畔 / 車站周邊飯店 【空白：待填飯店全名】',
+        address: 'Via Serlas, 7500 St. Moritz, Switzerland 【空白：待填門牌號】',
+        station: 'St. Moritz Bahnhof 火車站',
+        walkTime: '步行約 5 分鐘',
+        checkInOut: 'Check-in 15:00 ｜ Check-out 11:00',
+        bookingRef: '【空白：填入訂房編號】',
+        mapQuery: 'St. Moritz Bahnhof'
+      },
+      {
+        nights: 'Day 13 – Day 18（02/08 – 02/13）｜連住 6 晚',
+        city: '🇮🇹 義大利・米蘭 (Milano)',
+        hotelName: '米蘭中央車站周邊飯店 【空白：待填飯店全名】',
+        address: 'Piazza Duca d\'Aosta, 20124 Milano MI, Italy 【空白：待填門牌號】',
+        station: 'Milano Centrale 米蘭中央車站',
+        walkTime: '步行約 4 分鐘',
+        checkInOut: 'Check-in 14:00 ｜ Check-out 11:00',
+        bookingRef: '【空白：填入訂房編號】',
+        mapQuery: 'Milano Centrale'
+      },
+      {
+        nights: 'Day 19（02/14 晚）｜機上第2晚',
+        city: '✈️ 米蘭 MXP → 台北 TPE 跨夜返程航班',
+        hotelName: '長程直飛返程航班機上座位',
+        address: '米蘭馬爾彭薩機場 T1 → 桃園國際機場 T2',
+        station: 'Malpensa Express 機場快線',
+        walkTime: '航廈內步行',
+        checkInOut: '起飛 11:15 → 抵達 07:00 (+1)',
+        bookingRef: '【空白：填入機票訂位代號】',
+        mapQuery: 'Milan Malpensa Airport'
+      }
+    ];
+
+    // =========================================================================
+    // 6. 全域狀態管理
+    // =========================================================================
+    let currentSection = 'overview';
+    let selectedDay = 1;
+    let weatherMode = 'sunny'; // 'sunny' | 'rainy'
+
+    let todoList = JSON.parse(localStorage.getItem(STORAGE_KEYS.TODO)) || DEFAULT_TODOS;
+    let packingList = JSON.parse(localStorage.getItem(STORAGE_KEYS.PACKING)) || DEFAULT_PACKING;
+    let completedEvents = JSON.parse(localStorage.getItem(STORAGE_KEYS.COMPLETED_EVENTS)) || {};
+    let expensesByDay = JSON.parse(localStorage.getItem(STORAGE_KEYS.EXPENSES)) || {
+      // 示範一筆 Day 2 機場車票範例，方便使用者查看效果，可隨時刪除
+      2: [{ id: 'demo_exp_1', name: '【示範】慕尼黑機場一日團體票×2張', currency: 'EUR', amount: 58.2 }]
+    };
+
+    // =========================================================================
+    // 7. 導覽切換與滾動輔助
+    // =========================================================================
+    function switchSection(sectionId) {
+      currentSection = sectionId;
+      const sections = ['overview', 'checklist', 'daily', 'diagram', 'blizzard', 'accommodation'];
+      sections.forEach(sec => {
+        const el = document.getElementById(`section-${sec}`);
+        const btn = document.getElementById(`tab-${sec}`);
+        if (sec === sectionId) {
+          el.classList.remove('hidden');
+          btn.classList.add('active');
+        } else {
+          el.classList.add('hidden');
+          btn.classList.remove('active');
+        }
+      });
+
+      if (sectionId === 'daily') {
+        renderDaySelector();
+        renderSelectedDay();
+      } else if (sectionId === 'diagram') {
+        renderDiagramSection();
+      } else if (sectionId === 'blizzard') {
+        renderBlizzardSection();
+      } else if (sectionId === 'accommodation') {
+        renderAccommodationSection();
+        renderGrandExpenseSummary();
+      } else if (sectionId === 'checklist') {
+        renderChecklists();
+      }
+    }
+
+    function scrollToTopMenu() {
+      const topEl = document.getElementById('top-anchor');
+      if (topEl) {
+        topEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-box');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    function getGoogleMapsUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    // =========================================================================
+    // 8. 首頁智慧倒數計時器（出發前倒數 / 旅程期間自動切換第X天與下個行程）
+    // =========================================================================
+    function renderCountdownCard() {
+      const container = document.getElementById('countdown-card');
+      const now = new Date();
+      const tripStart = new Date('2027-01-27T00:00:00+08:00');
+      const tripEnd = new Date('2027-02-15T23:59:59+08:00');
+
+      if (now < tripStart) {
+        // 尚未出發：計算倒數天數、小時、分鐘
+        const diffMs = tripStart - now;
+        const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diffMs / (1000 * 60)) % 60);
+
+        container.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-base font-black text-hakataBlue flex items-center gap-1.5">
+              <span>⏳</span> 距離 2027/01/27 出發倒數
+            </span>
+            <span class="text-xs font-bold bg-lanternYellow text-hakataBlue px-2.5 py-0.5 rounded-full">
+              準備啟程
+            </span>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5 text-center my-2">
+            <div class="bg-hakataBlue text-white rounded-2xl p-3">
+              <div class="text-3xl sm:text-4xl font-black">${days}</div>
+              <div class="text-sm font-bold mt-0.5">天 (Days)</div>
+            </div>
+            <div class="bg-pineGreen text-white rounded-2xl p-3">
+              <div class="text-3xl sm:text-4xl font-black">${hours}</div>
+              <div class="text-sm font-bold mt-0.5">小時 (Hrs)</div>
+            </div>
+            <div class="bg-lightAqua text-hakataBlue rounded-2xl p-3 border border-hakataBlue">
+              <div class="text-3xl sm:text-4xl font-black">${mins}</div>
+              <div class="text-sm font-bold mt-0.5">分鐘 (Mins)</div>
+            </div>
+          </div>
+          <p class="text-sm text-hakataBlue/85 text-center font-medium mt-2">
+            六位成人冬季歐陸壯遊即將展開！別忘了點擊「行前清單」確認裝備進度。
+          </p>
+        `;
+      } else if (now >= tripStart && now <= tripEnd) {
+        // 旅程進行中：切換顯示目前第幾天與下一個行程提醒
+        const dayIndex = Math.min(20, Math.max(1, Math.floor((now - tripStart) / (1000 * 60 * 60 * 24)) + 1));
+        const todayData = ITINERARY_DAYS[dayIndex - 1];
+        const nextEvent = todayData.events[0];
+
+        container.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-base font-black text-pineGreen flex items-center gap-1.5">
+              <span>🎉</span> 旅程進行中！目前第 ${dayIndex} 天 / 共 20 天
+            </span>
+            <span class="text-xs font-bold bg-mentaikoRed text-white px-2.5 py-0.5 rounded-full">
+              ${todayData.shortDate} (${todayData.weekday}) ${todayData.lunar}
+            </span>
+          </div>
+          <div class="bg-paleMint border-[1.5px] border-hakataBlue rounded-xl p-3 mb-2">
+            <div class="text-xs font-bold text-hakataBlue/75">今日主題路線</div>
+            <div class="text-lg font-black text-hakataBlue">${todayData.title}</div>
+          </div>
+          <div class="bg-lanternYellow/35 border-[1.5px] border-hakataBlue rounded-xl p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-hakataBlue/80">⏰ 下一個重點行程提醒</div>
+              <div class="text-base font-black text-hakataBlue">${nextEvent.time} ${nextEvent.title}</div>
+            </div>
+            <button type="button" onclick="jumpToDay(${dayIndex})"
+              class="bg-hakataBlue text-white font-bold text-sm px-3.5 py-2 rounded-xl shrink-0">
+              查看今日 →
+            </button>
+          </div>
+        `;
+      } else {
+        // 旅程已圓滿結束
+        container.innerHTML = `
+          <div class="text-center py-2">
+            <div class="text-xl font-black text-pineGreen">🎊 2027 德瑞義 20天六人雪國之旅圓滿達成！</div>
+            <p class="text-sm text-hakataBlue/85 mt-1">感謝六位夥伴一路相伴，所有行程與記帳紀錄仍完整保留於手冊中。</p>
+          </div>
+        `;
+      }
+    }
+
+    function jumpToDay(dayNum) {
+      selectedDay = dayNum;
+      switchSection('daily');
+      scrollToTopMenu();
+    }
+
+    // =========================================================================
+    // 9. 行前清單渲染與互動（新增、刪除、勾選、進度條）
+    // =========================================================================
+    function saveChecklists() {
+      localStorage.setItem(STORAGE_KEYS.TODO, JSON.stringify(todoList));
+      localStorage.setItem(STORAGE_KEYS.PACKING, JSON.stringify(packingList));
+    }
+
+    function renderChecklists() {
+      const todoContainer = document.getElementById('todo-list-container');
+      const packingContainer = document.getElementById('packing-list-container');
+
+      const renderListItems = (list, type) => {
+        return list.map(item => `
+          <li class="flex items-center justify-between gap-2.5 p-3 rounded-xl border-[1.5px] border-hakataBlue ${item.done ? 'bg-pineGreen/15' : 'bg-paleMint/60'} transition">
+            <label class="flex items-start gap-3 flex-1 cursor-pointer select-none">
+              <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${type}', '${item.id}')"
+                class="w-6 h-6 mt-0.5 accent-pineGreen rounded cursor-pointer shrink-0" />
+              <span class="text-base font-medium leading-snug ${item.done ? 'line-through text-hakataBlue/55' : 'text-hakataBlue font-bold'}">
+                ${escapeHtml(item.text)}
+              </span>
+            </label>
+            <button type="button" onclick="removeChecklistItem('${type}', '${item.id}')" aria-label="移除項目"
+              class="text-mentaikoRed font-black text-base px-2.5 py-1 rounded-lg hover:bg-mentaikoRed/10 shrink-0">
+              ✕
+            </button>
+          </li>
+        `).join('');
+      };
+
+      todoContainer.innerHTML = renderListItems(todoList, 'todo');
+      packingContainer.innerHTML = renderListItems(packingList, 'packing');
+
+      // 更新統計與進度條
+      const todoDone = todoList.filter(i => i.done).length;
+      const packingDone = packingList.filter(i => i.done).length;
+      const totalItems = todoList.length + packingList.length;
+      const totalDone = todoDone + packingDone;
+      const percent = totalItems === 0 ? 0 : Math.round((totalDone / totalItems) * 100);
+
+      document.getElementById('todo-count-label').textContent = `${todoDone} / ${todoList.length} 完成`;
+      document.getElementById('packing-count-label').textContent = `${packingDone} / ${packingList.length} 完成`;
+      document.getElementById('checklist-stats-badge').textContent = `${totalDone} / ${totalItems} 完成 (${percent}%)`;
+      document.getElementById('checklist-progress-bar').style.width = `${percent}%`;
+    }
+
+    function toggleChecklistItem(type, id) {
+      const list = type === 'todo' ? todoList : packingList;
+      const target = list.find(i => i.id === id);
+      if (target) {
+        target.done = !target.done;
+        saveChecklists();
+        renderChecklists();
+      }
+    }
+
+    function addChecklistItem() {
+      const cat = document.getElementById('new-item-category').value;
+      const input = document.getElementById('new-item-text');
+      const text = input.value.trim();
+      if (!text) {
+        showToast('請先輸入要新增的項目內容！');
+        return;
+      }
+      const newItem = { id: 'custom_' + Date.now(), text, done: false };
+      if (cat === 'todo') {
+        todoList.unshift(newItem);
+      } else {
+        packingList.unshift(newItem);
+      }
+      input.value = '';
+      saveChecklists();
+      renderChecklists();
+      showToast('已成功新增至清單！');
+    }
+
+    function removeChecklistItem(type, id) {
+      if (type === 'todo') {
+        todoList = todoList.filter(i => i.id !== id);
+      } else {
+        packingList = packingList.filter(i => i.id !== id);
+      }
+      saveChecklists();
+      renderChecklists();
+      showToast('已移除該項目');
+    }
+
+    // =========================================================================
+    // 10. 每日行程渲染與互動（20天按鈕、黏性摘要、分色時間軸、晴雨切換、多幣別記帳）
+    // =========================================================================
+    function renderDaySelector() {
+      const strip = document.getElementById('day-selector-strip');
+      strip.innerHTML = ITINERARY_DAYS.map(d => {
+        const isSelected = d.day === selectedDay;
+        let btnStyle = '';
+        if (isSelected) {
+          btnStyle = 'bg-hakataBlue text-white border-hakataBlue ring-2 ring-hakataBlue/30';
+        } else if (d.isHoliday) {
+          btnStyle = 'bg-mentaikoRed/10 text-mentaikoRed border-mentaikoRed';
+        } else {
+          btnStyle = 'bg-paleMint text-hakataBlue border-hakataBlue';
+        }
+
+        return `
+          <button type="button" onclick="selectDay(${d.day})" id="day-btn-${d.day}"
+            class="shrink-0 min-w-[92px] px-2.5 py-2 rounded-2xl border-[1.5px] text-center transition active:scale-95 ${btnStyle}">
+            <div class="text-xs font-black">Day ${d.day}</div>
+            <div class="text-base font-black leading-tight my-0.5">${d.shortDate} (${d.weekday})</div>
+            <div class="text-[11px] font-bold truncate max-w-[84px] mx-auto ${isSelected ? 'text-lanternYellow' : (d.lunar ? 'text-mentaikoRed' : 'opacity-70')}">
+              ${d.lunar ? d.lunar : d.region.split('・')[0]}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDay(dayNum) {
+      selectedDay = dayNum;
+      renderDaySelector();
+      renderSelectedDay();
+      const activeBtn = document.getElementById(`day-btn-${dayNum}`);
+      if (activeBtn) {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    function setWeatherMode(mode) {
+      weatherMode = mode;
+      const sunnyBtn = document.getElementById('btn-mode-sunny');
+      const rainyBtn = document.getElementById('btn-mode-rainy');
+      if (mode === 'sunny') {
+        sunnyBtn.className = 'py-2.5 px-3 rounded-xl font-black text-base border-[1.5px] border-hakataBlue bg-lanternYellow text-hakataBlue transition';
+        rainyBtn.className = 'py-2.5 px-3 rounded-xl font-black text-base border-[1.5px] border-hakataBlue bg-white text-hakataBlue transition';
+      } else {
+        rainyBtn.className = 'py-2.5 px-3 rounded-xl font-black text-base border-[1.5px] border-hakataBlue bg-lightAqua text-hakataBlue transition';
+        sunnyBtn.className = 'py-2.5 px-3 rounded-xl font-black text-base border-[1.5px] border-hakataBlue bg-white text-hakataBlue transition';
+      }
+      renderSelectedDay();
+    }
+
+    function renderSelectedDay() {
+      const d = ITINERARY_DAYS.find(item => item.day === selectedDay);
+      if (!d) return;
+
+      // 1. 渲染隨捲動保持可見的每日資訊摘要區 (Sticky Summary)
+      const stickyBox = document.getElementById('sticky-daily-summary');
+      stickyBox.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="bg-hakataBlue text-white font-black text-sm px-2.5 py-0.5 rounded-lg">Day ${d.day}</span>
+            <span class="font-black text-base text-hakataBlue">${d.dateStr} (${d.weekday})</span>
+            ${d.lunar ? `<span class="bg-mentaikoRed text-white text-xs font-bold px-2 py-0.5 rounded-full">${d.lunar}</span>` : ''}
+          </div>
+          <span class="text-xs font-bold text-pineGreen bg-pineGreen/10 px-2.5 py-0.5 rounded-full border border-pineGreen">
+            ${d.region}
+          </span>
+        </div>
+
+        <h2 class="text-lg font-black text-hakataBlue leading-snug mb-2.5">${d.title}</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+          <!-- 天氣與穿搭 -->
+          <div class="bg-lightAqua/20 border border-hakataBlue rounded-xl p-2.5">
+            <div class="flex items-center justify-between font-black text-hakataBlue">
+              <span>${d.weather.icon} 氣溫 ${d.weather.temp}</span>
+              <span class="text-xs bg-white px-2 py-0.5 rounded-full border border-hakataBlue">降雨/雪 ${d.weather.rain}</span>
+            </div>
+            <p class="text-xs text-hakataBlue/90 mt-1 leading-relaxed">🧥 ${d.weather.outfit}</p>
+          </div>
+
+          <!-- 當晚住宿與地圖 -->
+          <div class="bg-paleMint border border-hakataBlue rounded-xl p-2.5 flex flex-col justify-between">
+            <div>
+              <div class="font-black text-hakataBlue truncate">🏨 ${d.hotel.name}</div>
+              <div class="text-xs text-hakataBlue/80 mt-0.5">🚉 ${d.hotel.station}</div>
+            </div>
+            <div class="mt-1.5 flex items-center justify-between gap-1">
+              <span class="text-[11px] text-hakataBlue/70 truncate">${d.hotel.address}</span>
+              <a href="${getGoogleMapsUrl(d.hotel.mapQuery)}" target="_blank" rel="noopener noreferrer"
+                class="shrink-0 bg-hakataBlue text-white text-xs font-bold px-2.5 py-1 rounded-lg">
+                📍 地圖
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // 2. 渲染行程時間軸與景點間交通指引
+      const eventsList = weatherMode === 'sunny' ? d.events : (d.rainyEvents || d.events);
+      const timelineContainer = document.getElementById('daily-timeline-container');
+
+      timelineContainer.innerHTML = eventsList.map((ev, idx) => {
+        const isDone = !!completedEvents[ev.id];
+
+        // 依類型設定專屬手帳底色與標籤
+        let cardBg = 'bg-white';
+        let badgeBg = 'bg-paleMint text-hakataBlue';
+        let typeLabel = '🏨 交通/住宿';
+
+        if (ev.type === 'spot') {
+          cardBg = 'bg-lightAqua/25';
+          badgeBg = 'bg-lightAqua text-hakataBlue';
+          typeLabel = '🏔️ 觀光景點';
+        } else if (ev.type === 'food') {
+          cardBg = 'bg-lanternYellow/25';
+          badgeBg = 'bg-lanternYellow text-hakataBlue';
+          typeLabel = '🍽️ 當地美食';
+        } else if (ev.type === 'shop') {
+          cardBg = 'bg-plumPink/25';
+          badgeBg = 'bg-plumPink text-hakataBlue';
+          typeLabel = '🛍️ 購物退稅';
+        }
+
+        const transitHtml = ev.transitNext ? `
+          <div class="my-2 mx-3 bg-white border-[1.5px] border-dashed border-hakataBlue rounded-xl p-3 text-sm shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-1 font-black text-hakataBlue mb-1">
+              <span class="flex items-center gap-1.5">⬇️ ${ev.transitNext.mode}</span>
+              <span class="bg-pineGreen text-white text-xs px-2.5 py-0.5 rounded-full">⏱️ ${ev.transitNext.duration}</span>
+            </div>
+            <div class="text-xs text-hakataBlue/90 space-y-0.5">
+              <div><strong>路線方向：</strong>${ev.transitNext.route}</div>
+              <div><strong>起訖站點：</strong>${ev.transitNext.from} ➔ ${ev.transitNext.to}</div>
+              <div class="text-pineGreen font-bold">🚶 轉乘/步行：${ev.transitNext.walk}</div>
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <div class="animate-card-in" style="animation-delay: ${idx * 65}ms;">
+            <article class="journal-card p-4 ${cardBg} ${isDone ? 'opacity-75' : ''}">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="bg-hakataBlue text-white font-black text-base px-3 py-0.5 rounded-lg">${ev.time}</span>
+                  <span class="${badgeBg} border border-hakataBlue text-xs font-black px-2.5 py-0.5 rounded-full">${typeLabel}</span>
+                  ${ev.mustGo ? `<span class="bg-mentaikoRed text-white text-xs font-black px-2.5 py-0.5 rounded-full">★ 必去</span>` : ''}
+                </div>
+                <span class="text-xs font-bold text-hakataBlue/80 bg-white px-2.5 py-1 rounded-lg border border-hakataBlue">
+                  停留約 ${ev.stay}
+                </span>
+              </div>
+
+              <h3 class="text-lg font-black text-hakataBlue mb-1.5 ${isDone ? 'line-through' : ''}">
+                ${ev.title}
+              </h3>
+
+              <p class="text-base text-hakataBlue/95 leading-relaxed mb-3">
+                ${ev.desc}
+              </p>
+
+              <!-- 底部互動操作列：標記完成 + 開啟 Google 地圖 -->
+              <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-hakataBlue/30">
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-white px-3 py-2 rounded-xl border border-hakataBlue">
+                  <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleEventDone('${ev.id}')"
+                    class="w-5 h-5 accent-pineGreen cursor-pointer" />
+                  <span class="text-sm font-black ${isDone ? 'text-pineGreen' : 'text-hakataBlue'}">
+                    ${isDone ? '✅ 已完成此行程' : '標記完成'}
+                  </span>
+                </label>
+
+                <a href="${getGoogleMapsUrl(ev.mapQuery)}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 bg-hakataBlue text-white font-bold text-sm px-4 py-2 rounded-xl active:scale-95">
+                  <span>📍</span> 查看地圖
+                </a>
+              </div>
+            </article>
+            ${transitHtml}
+          </div>
+        `;
+      }).join('');
+
+      // 3. 更新記帳區塊標題與明細
+      document.getElementById('expense-day-title').textContent = `Day ${d.day} (${d.shortDate})`;
+      renderDailyExpenses();
+    }
+
+    function toggleEventDone(eventId) {
+      completedEvents[eventId] = !completedEvents[eventId];
+      localStorage.setItem(STORAGE_KEYS.COMPLETED_EVENTS, JSON.stringify(completedEvents));
+      renderSelectedDay();
+    }
+
+    // =========================================================================
+    // 11. 每日花費記帳與匯率換算（支援 EUR, CHF, USD, TWD）
+    // =========================================================================
+    function toggleRateSettings() {
+      const box = document.getElementById('rate-settings-box');
+      box.classList.toggle('hidden');
+      document.getElementById('rate-EUR').value = exchangeRates.EUR;
+      document.getElementById('rate-CHF').value = exchangeRates.CHF;
+      document.getElementById('rate-USD').value = exchangeRates.USD;
+    }
+
+    function updateExchangeRates() {
+      const eur = parseFloat(document.getElementById('rate-EUR').value);
+      const chf = parseFloat(document.getElementById('rate-CHF').value);
+      const usd = parseFloat(document.getElementById('rate-USD').value);
+      if (eur > 0) exchangeRates.EUR = eur;
+      if (chf > 0) exchangeRates.CHF = chf;
+      if (usd > 0) exchangeRates.USD = usd;
+      localStorage.setItem(STORAGE_KEYS.RATES, JSON.stringify(exchangeRates));
+      renderDailyExpenses();
+      showToast('已更新台幣換算匯率！');
+    }
+
+    function addDailyExpense() {
+      const nameInput = document.getElementById('exp-item-name');
+      const currency = document.getElementById('exp-currency').value;
+      const amountInput = document.getElementById('exp-amount');
+      const name = nameInput.value.trim();
+      const amount = parseFloat(amountInput.value);
+
+      if (!name || isNaN(amount) || amount <= 0) {
+        showToast('請輸入正確的消費項目與金額！');
+        return;
+      }
+
+      if (!expensesByDay[selectedDay]) {
+        expensesByDay[selectedDay] = [];
+      }
+
+      expensesByDay[selectedDay].push({
+        id: 'exp_' + Date.now(),
+        name,
+        currency,
+        amount
+      });
+
+      localStorage.setItem(STORAGE_KEYS.EXPENSES, JSON.stringify(expensesByDay));
+      nameInput.value = '';
+      amountInput.value = '';
+      renderDailyExpenses();
+      showToast('已新增一筆花費紀錄！');
+    }
+
+    function removeDailyExpense(expId) {
+      if (!expensesByDay[selectedDay]) return;
+      expensesByDay[selectedDay] = expensesByDay[selectedDay].filter(e => e.id !== expId);
+      localStorage.setItem(STORAGE_KEYS.EXPENSES, JSON.stringify(expensesByDay));
+      renderDailyExpenses();
+    }
+
+    function renderDailyExpenses() {
+      const listEl = document.getElementById('daily-expense-list');
+      const items = expensesByDay[selectedDay] || [];
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<li class="text-sm text-hakataBlue/60 text-center py-3 bg-paleMint/50 rounded-xl">本日尚無花費紀錄，上方可隨時新增。</li>`;
+      } else {
+        listEl.innerHTML = items.map(item => {
+          const twdVal = Math.round(item.amount * (exchangeRates[item.currency] || 1));
+          return `
+            <li class="flex items-center justify-between gap-2 bg-paleMint px-3 py-2 rounded-xl border border-hakataBlue text-sm">
+              <div class="flex-1">
+                <div class="font-bold text-hakataBlue">${escapeHtml(item.name)}</div>
+                <div class="text-xs text-hakataBlue/80">
+                  原幣：<strong>${item.currency} ${item.amount.toLocaleString()}</strong> ➔ 約 <strong>NT$ ${twdVal.toLocaleString()}</strong>
+                </div>
+              </div>
+              <button type="button" onclick="removeDailyExpense('${item.id}')" class="text-mentaikoRed font-black px-2 py-1">✕</button>
+            </li>
+          `;
+        }).join('');
+      }
+
+      const dayTotalTwd = items.reduce((sum, item) => sum + item.amount * (exchangeRates[item.currency] || 1), 0);
+      const roundedTotal = Math.round(dayTotalTwd);
+      const perPerson = Math.round(roundedTotal / 6);
+
+      document.getElementById('daily-expense-total-twd').textContent = `NT$ ${roundedTotal.toLocaleString()}`;
+      document.getElementById('daily-expense-per-person').textContent = `NT$ ${perPerson.toLocaleString()} / 人`;
+    }
+
+    // =========================================================================
+    // 12. 行程簡圖渲染（上下不同顏色箭頭區分上午與下午、總公里、時數、海拔）
+    // =========================================================================
+    function renderDiagramSection() {
+      const container = document.getElementById('diagram-list-container');
+      container.innerHTML = ITINERARY_DAYS.map((d, idx) => `
+        <article class="journal-card p-4 bg-white animate-card-in" style="animation-delay: ${Math.min(idx * 35, 350)}ms;">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-[1.5px] border-hakataBlue pb-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="bg-hakataBlue text-white font-black text-sm px-2.5 py-0.5 rounded-lg">Day ${d.day}</span>
+              <span class="font-black text-base text-hakataBlue">${d.shortDate} (${d.weekday})</span>
+              ${d.lunar ? `<span class="text-xs font-bold text-mentaikoRed">${d.lunar}</span>` : ''}
+            </div>
+            <button type="button" onclick="jumpToDay(${d.day})" class="text-xs font-bold text-hakataBlue underline">
+              詳見當日時間軸 →
+            </button>
+          </div>
+
+          <div class="text-sm font-bold text-hakataBlue/80 mb-2">
+            🏨 出發/住宿基準：${d.hotel.name}（${d.hotel.station}）
+          </div>
+
+          <!-- 上下不同顏色箭頭視覺化簡易路線圖 -->
+          <div class="space-y-2 my-2.5">
+            <!-- 上午段（松葉綠向上/順向箭頭標示） -->
+            <div class="flex items-start gap-2.5 bg-pineGreen/15 border-[1.5px] border-pineGreen rounded-xl p-2.5">
+              <span class="bg-pineGreen text-white text-xs font-black px-2 py-1 rounded-lg shrink-0 mt-0.5">▲ 上午</span>
+              <div class="text-sm font-bold text-hakataBlue leading-snug">${d.diagram.amArrow}</div>
+            </div>
+
+            <!-- 下午段（明太子紅向下/續行箭頭標示） -->
+            <div class="flex items-start gap-2.5 bg-mentaikoRed/10 border-[1.5px] border-mentaikoRed rounded-xl p-2.5">
+              <span class="bg-mentaikoRed text-white text-xs font-black px-2 py-1 rounded-lg shrink-0 mt-0.5">▼ 下午</span>
+              <div class="text-sm font-bold text-hakataBlue leading-snug">${d.diagram.pmArrow}</div>
+            </div>
+          </div>
+
+          <!-- 每日移動總公里數、耗時、最高海拔數據列 -->
+          <div class="grid grid-cols-3 gap-2 pt-2 text-center text-xs">
+            <div class="bg-paleMint p-2 rounded-xl border border-hakataBlue">
+              <div class="text-hakataBlue/70 font-bold">📏 移動距離</div>
+              <div class="font-black text-hakataBlue text-sm mt-0.5">${d.diagram.distance}</div>
+            </div>
+            <div class="bg-paleMint p-2 rounded-xl border border-hakataBlue">
+              <div class="text-hakataBlue/70 font-bold">⏱️ 交通/活動</div>
+              <div class="font-black text-hakataBlue text-sm mt-0.5">${d.diagram.duration}</div>
+            </div>
+            <div class="bg-paleMint p-2 rounded-xl border border-hakataBlue">
+              <div class="text-hakataBlue/70 font-bold">⛰️ 海拔高度</div>
+              <div class="font-black text-mentaikoRed text-sm mt-0.5">${d.diagram.altitude}</div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 13. 暴風雪備案分區景點渲染
+    // =========================================================================
+    function renderBlizzardSection() {
+      const container = document.getElementById('blizzard-plans-container');
+      container.innerHTML = BLIZZARD_PLANS.map((plan, idx) => `
+        <article class="journal-card p-4 bg-white animate-card-in" style="animation-delay: ${idx * 50}ms;">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="bg-hakataBlue text-white text-xs font-black px-2.5 py-1 rounded-full">${plan.region}</span>
+            <span class="text-xs font-bold text-pineGreen bg-pineGreen/10 px-2.5 py-0.5 rounded-full border border-pineGreen">全室內備案</span>
+          </div>
+          <h3 class="text-lg font-black text-hakataBlue mb-2">${plan.spotName}</h3>
+          <div class="space-y-1.5 text-sm text-hakataBlue/95 mb-3">
+            <div><strong>📍 地址：</strong>${plan.address}</div>
+            <div><strong>🚉 最近車站：</strong>${plan.nearestStation}</div>
+            <div><strong>✨ 特色與時間：</strong>${plan.visitInfo}</div>
+            <div><strong>🎟️ 預估費用：</strong><span class="font-bold text-mentaikoRed">${plan.cost}</span></div>
+          </div>
+          <a href="${getGoogleMapsUrl(plan.mapQuery)}" target="_blank" rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-1.5 bg-hakataBlue text-white font-bold text-sm py-2.5 rounded-xl">
+            <span>🗺️</span> 開啟 Google 地圖導航
+          </a>
+        </article>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 14. 住宿速查與 20 天總支出彙整渲染
+    // =========================================================================
+    function renderAccommodationSection() {
+      const container = document.getElementById('accommodation-list-container');
+      container.innerHTML = ACCOMMODATIONS.map((acc, idx) => `
+        <article class="journal-card p-4 bg-white animate-card-in" style="animation-delay: ${idx * 40}ms;">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+            <span class="bg-pineGreen text-white text-xs font-black px-2.5 py-1 rounded-lg">${acc.nights}</span>
+            <span class="text-xs font-bold text-hakataBlue bg-paleMint px-2.5 py-0.5 rounded-full border border-hakataBlue">${acc.city}</span>
+          </div>
+          <h3 class="text-lg font-black text-hakataBlue mb-2">${acc.hotelName}</h3>
+          <div class="space-y-1.5 text-sm text-hakataBlue/95 mb-3">
+            <div><strong>📍 詳細地址：</strong>${acc.address}</div>
+            <div><strong>🚉 最近車站：</strong>${acc.station}（${acc.walkTime}）</div>
+            <div><strong>🕒 入住/退房：</strong>${acc.checkInOut}</div>
+            <div><strong>🔖 訂房編號：</strong>${acc.bookingRef}</div>
+          </div>
+          <a href="${getGoogleMapsUrl(acc.mapQuery)}" target="_blank" rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-1.5 bg-hakataBlue text-white font-bold text-sm py-2.5 rounded-xl">
+            <span>📍</span> 開啟 Google 地圖導航
+          </a>
+        </article>
+      `).join('');
+    }
+
+    function renderGrandExpenseSummary() {
+      let grandTotalTwd = 0;
+      const breakdownLines = [];
+
+      ITINERARY_DAYS.forEach(d => {
+        const items = expensesByDay[d.day] || [];
+        if (items.length > 0) {
+          const daySum = Math.round(items.reduce((s, item) => s + item.amount * (exchangeRates[item.currency] || 1), 0));
+          grandTotalTwd += daySum;
+          breakdownLines.push(`
+            <div class="flex items-center justify-between bg-paleMint px-3 py-2 rounded-xl border border-hakataBlue">
+              <span class="font-bold">Day ${d.day} (${d.shortDate}) - ${items.length} 筆明細</span>
+              <span class="font-black text-hakataBlue">NT$ ${daySum.toLocaleString()}</span>
+            </div>
+          `);
+        }
+      });
+
+      const perPersonGrand = Math.round(grandTotalTwd / 6);
+      document.getElementById('grand-total-twd').textContent = `NT$ ${grandTotalTwd.toLocaleString()}`;
+      document.getElementById('grand-total-per-person').textContent = `NT$ ${perPersonGrand.toLocaleString()}`;
+
+      const breakdownBox = document.getElementById('grand-expense-breakdown');
+      if (breakdownLines.length === 0) {
+        breakdownBox.innerHTML = `<div class="text-center text-hakataBlue/60 py-2">目前各天尚未輸入花費紀錄。</div>`;
+      } else {
+        breakdownBox.innerHTML = breakdownLines.join('');
+      }
+    }
+
+    function copyExpenseSummary() {
+      let grandTotal = 0;
+      let text = '【2027 德瑞義 20天六人自助旅行－支出對帳明細】\n';
+      ITINERARY_DAYS.forEach(d => {
+        const items = expensesByDay[d.day] || [];
+        if (items.length > 0) {
+          text += `\n📅 Day ${d.day} (${d.shortDate}):\n`;
+          items.forEach(item => {
+            const twd = Math.round(item.amount * (exchangeRates[item.currency] || 1));
+            grandTotal += twd;
+            text += `  - ${item.name}: ${item.currency} ${item.amount} (約 NT$${twd.toLocaleString()})\n`;
+          });
+        }
+      });
+      text += `\n💰 總計支出：NT$ ${grandTotal.toLocaleString()}`;
+      text += `\n👥 平均每人分攤（÷6人）：NT$ ${Math.round(grandTotal / 6).toLocaleString()}`;
+
+      // 使用相容性最高的 document.execCommand('copy') 複製文字
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+      showToast('已複製 20 天對帳明細，可直接貼上 LINE 群組！');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // =========================================================================
+    // 15. 頁面載入初始化
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCountdownCard();
+      setInterval(renderCountdownCard, 60000);
+      renderChecklists();
+    });
+  </script>
+</body>
+</html>
